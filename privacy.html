@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — LoomBridge</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #f6f6f7;
+      color: #1f2933;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 820px;
+      margin: 40px auto;
+      background: #fff;
+      border: 1px solid #e1e3e5;
+      border-radius: 12px;
+      padding: 36px;
+    }
+    h1 { margin-top: 0; }
+    h2 { margin-top: 28px; font-size: 1.2rem; }
+    p, li { color: #3e4c59; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; }
+    th, td { border: 1px solid #e1e3e5; padding: 10px; text-align: left; font-size: 0.92rem; }
+    th { background: #f9fafb; }
+    .footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #e1e3e5;
+      font-size: 0.88rem;
+      color: #52606d;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>LoomBridge Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> November 28, 2026 &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:luca.panozzo13@gmail.com">luca.panozzo13@gmail.com</a></p>
+
+    <p>
+      LoomBridge ("we", "our") provides Shopify ↔ Etsy catalog linking, pre-flight compliance auditing,
+      inventory synchronization, and order routing solely for authorized store owners.
+    </p>
+
+    <h2>1. Official API Scopes &amp; Data Accessed</h2>
+    <p>LoomBridge accesses only the minimum data authorized via Shopify Token Exchange and Etsy Open API v3 OAuth 2.0 (PKCE S256):</p>
+    <table>
+      <thead>
+        <tr><th>Etsy Scope</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>shops_r</code></td><td>Read connected shop metadata, shipping profiles, and <code>readiness-state-definitions</code>.</td></tr>
+        <tr><td><code>listings_r</code></td><td>Read active/draft listings and SKUs for dry-run duplicate-free matching.</td></tr>
+        <tr><td><code>listings_w</code></td><td>Update inventory counts on linked listings and stage merchant-approved drafts.</td></tr>
+        <tr><td><code>transactions_r</code></td><td>Import Etsy receipts so merchants can fulfill orders and deduct Shopify stock.</td></tr>
+        <tr><td><code>transactions_w</code></td><td>Sync fulfillment carrier and tracking numbers back to Etsy receipts.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. How Data Is Used (Strict Restrictions)</h2>
+    <ul>
+      <li>Data is processed exclusively to execute merchant-configured linking, compliance validation, and synchronization.</li>
+      <li>We <strong>never</strong> sell, rent, or transfer Etsy or Shopify merchant or customer data to third parties or data brokers.</li>
+      <li>We <strong>never</strong> use Etsy or Shopify API data to train, fine-tune, or evaluate AI or machine learning models.</li>
+      <li>We <strong>never</strong> aggregate or expose private seller metrics across accounts, and never scrape Etsy or Shopify web pages.</li>
+    </ul>
+
+    <h2>3. Storage, Security &amp; Retention</h2>
+    <ul>
+      <li>All OAuth access and refresh tokens are encrypted at rest using authenticated symmetric encryption (Fernet).</li>
+      <li>Cached catalog snapshots are isolated per shop solely for dry-run diffing and pre-flight validation.</li>
+      <li><strong>Automatic Purge:</strong> Upon app uninstallation or Etsy disconnection—including Shopify GDPR webhooks (<code>customers/data_request</code>, <code>customers/redact</code>, <code>shop/redact</code>)—all tokens, catalog snapshots, links, and shop records are deleted.</li>
+    </ul>
+
+    <h2>4. Contact &amp; Data Requests</h2>
+    <p>
+      To request data export, correction, or deletion, email
+      <a href="mailto:luca.panozzo13@gmail.com">luca.panozzo13@gmail.com</a>.
+    </p>
+
+    <div class="footer">
+      <p><a href="index.html">← Back to LoomBridge</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Service</a></p>
+      <p><strong>The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy.</strong></p>
+    </div>
+  </main>
+</body>
+</html>

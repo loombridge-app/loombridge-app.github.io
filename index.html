@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoomBridge — Safe Shopify ↔ Etsy Migration & Real-Time Sync</title>
+  <style>
+    :root {
+      --bg: #f6f6f7;
+      --surface: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #008060;
+      --accent-dark: #006e52;
+      --border: #e1e3e5;
+      --warning-bg: #fff8e6;
+      --warning-border: #f5c26b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: #6b4e16;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin: 0 auto 16px;
+      max-width: 760px;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.98rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .section { padding: 32px 0; }
+    .section-title {
+      font-size: 1.5rem;
+      margin: 0 0 20px;
+      text-align: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 { margin-top: 0; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin-bottom: 0; font-size: 0.95rem; }
+    .price {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+    .price span { font-size: 0.95rem; color: var(--muted); font-weight: 400; }
+    ul.clean {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 12px 0 0;
+    }
+    ul.clean li { margin-bottom: 6px; }
+    .compliance-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 40px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer a { color: var(--muted); margin: 0 10px; }
+    .disclaimer {
+      margin-top: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">LoomBridge</a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#security">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Built for the Jan 29, 2027 Marketplace Connect Etsy Transition</div>
+      <h1>Migrate Shopify ↔ Etsy Safely Without Duplicate Listings or Oversells</h1>
+      <p class="subtitle">
+        LoomBridge is a dedicated Shopify embedded operations tool that links existing Etsy listings by SKU,
+        validates Etsy API compliance before live writes, and keeps inventory and orders in sync in real time.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:luca.panozzo13@gmail.com?subject=LoomBridge%20Early%20Access">Request Early Access</a>
+        <a class="btn btn-secondary" href="https://github.com/loombridge-app">GitHub Organization</a>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2 class="section-title">Engineered Around Real Seller Pain Points</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Zero-Duplicate SKU Linker</h3>
+          <p>
+            Dry-run matching links your existing Etsy listings via exact SKU, normalized SKU, or review-gated
+            title similarity—never auto-publishing duplicate $0.20 Etsy listings or wiping out reviews.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Pre-Flight Compliance Audit</h3>
+          <p>
+            Detects Etsy Open API v3 rejections before sync starts: missing <code>readiness_state_id</code>
+            processing profiles, missing shipping profiles, and Shopify 3-option products exceeding Etsy's 2-variation cap.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Price &amp; Title Guardrails</h3>
+          <p>
+            Inventory syncs idempotently via Shopify GraphQL CAS and Etsy v3 inventory APIs while Price Overwrite
+            and Title Overwrite locks stay OFF by default to protect your Etsy margins and SEO.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="section-title">Predictable Flat SKU Pricing — Zero Order Overages</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Starter</h3>
+          <div class="price">$19 <span>USD / mo</span></div>
+          <p>For independent studios migrating off Marketplace Connect.</p>
+          <ul class="clean">
+            <li>Up to 500 synced SKUs</li>
+            <li>Unlimited Etsy orders</li>
+            <li>Zero-Duplicate Dry-Run Linker</li>
+            <li>Pre-Flight Compliance Audit</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Growth</h3>
+          <div class="price">$39 <span>USD / mo</span></div>
+          <p>For active multi-variant catalogs scaling across channels.</p>
+          <ul class="clean">
+            <li>Up to 2,500 synced SKUs</li>
+            <li>Unlimited Etsy orders</li>
+            <li>Sub-minute webhook inventory sync</li>
+            <li>3-option → 2-variation flattening</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Scale</h3>
+          <div class="price">$79 <span>USD / mo</span></div>
+          <p>For established multi-location Shopify merchants.</p>
+          <ul class="clean">
+            <li>Unlimited synced SKUs &amp; orders</li>
+            <li>Multi-location inventory routing</li>
+            <li>Full immutable sync audit trail</li>
+            <li>Native Shopify Billing API</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="section">
+      <div class="compliance-box">
+        <h2 style="margin-top:0;">API Compliance &amp; Data Protection</h2>
+        <p style="color:var(--muted); margin-bottom:8px;">
+          LoomBridge connects strictly through official <strong>Shopify GraphQL Admin API (2026-10)</strong> and
+          <strong>Etsy Open API v3 (OAuth 2.0 + PKCE S256)</strong> endpoints.
+        </p>
+        <ul class="clean">
+          <li>No web scraping, headless browsers, or unauthorized automation.</li>
+          <li>No sale, rental, or transfer of Etsy or Shopify merchant/buyer data to third parties.</li>
+          <li>No training of AI or machine learning models on merchant or marketplace data.</li>
+          <li>All OAuth tokens encrypted at rest (Fernet) and purged automatically on uninstall/disconnect.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:luca.panozzo13@gmail.com">Support</a>
+      </div>
+      <p class="disclaimer">
+        The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
