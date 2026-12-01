@@ -163,6 +163,36 @@
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
     }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(31, 41, 51, 0.05);
+    }
+    .preview-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-caption {
+      padding: 16px 20px;
+    }
+    .preview-caption h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+    }
+    .preview-caption p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -187,6 +217,7 @@
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#workflow">How It Works</a>
+        <a href="#preview">Preview</a>
         <a href="#pricing">Pricing</a>
         <a href="#security">Security</a>
         <a href="privacy.html">Privacy</a>
@@ -278,6 +309,42 @@
             fulfillment, pushes tracking back to Etsy buyers, and records every event in an audit log.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section id="preview" class="section">
+      <h2 class="section-title">Live Product Preview</h2>
+      <div class="preview-grid">
+        <figure class="preview-card" style="margin:0;">
+          <img src="screenshots/dashboard.png" alt="LoomBridge Dashboard, Sync Safety Guardrails, and Shopify Billing plans" loading="lazy" />
+          <figcaption class="preview-caption">
+            <h3>Dashboard, Safety Guardrails &amp; Shopify Billing</h3>
+            <p>
+              Dry-Run Mode, Price Overwrite Lock, and Title Overwrite Lock stay enforced in the backend while merchants
+              review readiness scores, connect Etsy OAuth, and manage SKU sync tiers.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="preview-card" style="margin:0;">
+          <img src="screenshots/linker.png" alt="LoomBridge Zero-Duplicate SKU Linker dry-run preview table" loading="lazy" />
+          <figcaption class="preview-caption">
+            <h3>Zero-Duplicate SKU Linker (Dry-Run Diff Preview)</h3>
+            <p>
+              Links existing Etsy listings by exact SKU, normalized SKU, or merchant-approved similarity with
+              per-item stock deltas and upfront fee transparency before any write occurs.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="preview-card" style="margin:0;">
+          <img src="screenshots/preflight.png" alt="LoomBridge Etsy Open API v3 Pre-Flight Validator checking readiness_state_id and variations" loading="lazy" />
+          <figcaption class="preview-caption">
+            <h3>Etsy Open API v3 Pre-Flight Validator (<code>readiness_state_id</code> &amp; 2-Variation Guard)</h3>
+            <p>
+              Validates Etsy processing profiles (<code>readiness_state_id</code>), missing SKUs, digital vs.
+              physical readiness rules, and 2-variation limits before live inventory updates run.
+            </p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
