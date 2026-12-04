@@ -193,6 +193,46 @@
       color: var(--muted);
       font-size: 0.92rem;
     }
+    .waitlist-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .waitlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    button.btn {
+      border: none;
+      cursor: pointer;
+    }
+    .waitlist-status {
+      margin-top: 14px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      min-height: 1.4em;
+    }
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -237,7 +277,7 @@
         default locks, and syncs shipping tracking back to Etsy buyers promptly.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:support@getloombridge.com?subject=LoomBridge%20Early%20Access">Contact &amp; Early Access</a>
+        <a class="btn btn-primary" href="#early-access">Join Early Access</a>
         <a class="btn btn-secondary" href="https://app.getloombridge.com/health">Service Status</a>
         <a class="btn btn-secondary" href="https://github.com/loombridge-app">GitHub Organization</a>
       </div>
@@ -422,7 +462,89 @@
         </div>
       </div>
     </section>
+
+    <section id="early-access" class="section">
+      <div class="waitlist-box">
+        <h2 style="margin-top:0; margin-bottom:6px;">Join LoomBridge Early Access (Free Beta Cohort)</h2>
+        <p style="color:var(--muted); margin-top:0;">
+          Want hands-on help linking your existing Etsy listings and Shopify catalog cleanly without duplicates?
+          Enter your store details below or email <a href="mailto:support@getloombridge.com">support@getloombridge.com</a>.
+        </p>
+        <form id="waitlist-form">
+          <div class="waitlist-grid">
+            <div class="field">
+              <label for="wl-email">Work Email *</label>
+              <input id="wl-email" name="email" type="email" required placeholder="founder@yourstudio.com" />
+            </div>
+            <div class="field">
+              <label for="wl-shopify">Shopify Store URL (optional)</label>
+              <input id="wl-shopify" name="shopify_store_url" type="text" placeholder="yourstudio.myshopify.com" />
+            </div>
+            <div class="field">
+              <label for="wl-etsy">Etsy Shop Name (optional)</label>
+              <input id="wl-etsy" name="etsy_shop_name" type="text" placeholder="YourEtsyShop" />
+            </div>
+            <div class="field">
+              <label for="wl-skus">Approximate Catalog Size</label>
+              <select id="wl-skus" name="sku_count_band">
+                <option value="Under 50 SKUs">Under 50 SKUs</option>
+                <option value="50-500 SKUs" selected>50–500 SKUs</option>
+                <option value="500-2,500 SKUs">500–2,500 SKUs</option>
+                <option value="2,500+ SKUs">2,500+ SKUs</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <button id="wl-submit" type="submit" class="btn btn-primary">Request Beta Access</button>
+          </div>
+          <div id="wl-status" class="waitlist-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById("waitlist-form");
+      if (!form) return;
+      var btn = document.getElementById("wl-submit");
+      var statusEl = document.getElementById("wl-status");
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = "Submitting...";
+        statusEl.style.color = "#52606d";
+        statusEl.textContent = "Saving your early-access request...";
+        var payload = {
+          email: document.getElementById("wl-email").value.trim(),
+          shopify_store_url: document.getElementById("wl-shopify").value.trim() || null,
+          etsy_shop_name: document.getElementById("wl-etsy").value.trim() || null,
+          sku_count_band: document.getElementById("wl-skus").value,
+          source: "getloombridge.com"
+        };
+        try {
+          var res = await fetch("https://app.getloombridge.com/api/waitlist", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          var data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.detail || "Unable to submit right now.");
+          }
+          statusEl.style.color = "#006e52";
+          statusEl.textContent = data.message || "You're on the LoomBridge early-access list!";
+          form.reset();
+        } catch (err) {
+          statusEl.style.color = "#b42318";
+          statusEl.textContent = "Could not reach waitlist API (" + (err && err.message ? err.message : "network error") + "). Please email support@getloombridge.com directly.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Request Beta Access";
+        }
+      });
+    })();
+  </script>
 
   <footer>
     <div class="container">
