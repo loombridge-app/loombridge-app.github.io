@@ -167,6 +167,36 @@
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
     }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 20px;
+    }
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0;
+    }
+    .preview-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-caption {
+      padding: 14px 18px;
+    }
+    .preview-caption h3 {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+    }
+    .preview-caption p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
     .waitlist-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -226,6 +256,7 @@
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#workflow">How It Works</a>
+        <a href="#preview">Preview</a>
         <a href="#pricing">Pricing</a>
         <a href="#security">Security</a>
         <a href="privacy.html">Privacy</a>
@@ -316,6 +347,40 @@
             variants, suppresses webhook echoes, auto-restocks on cancellations, and fires low-stock alerts.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section id="preview" class="section">
+      <h2 class="section-title">Embedded Inside Shopify Admin (Live Screenshots)</h2>
+      <div class="preview-grid">
+        <figure class="preview-card">
+          <img src="screenshots/overview.png" alt="LoomBridge Overview, Low-Stock Component Alerts, and Loop-Free CAS Safety Guardrails" loading="lazy" />
+          <figcaption class="preview-caption">
+            <h3>Overview, Low-Stock Alerts &amp; CAS Safety Guardrails</h3>
+            <p>Monitor low-stock bottlenecks, toggle Dry-Run Mode, and push atomic CAS updates across Online &amp; POS.</p>
+          </figcaption>
+        </figure>
+        <figure class="preview-card">
+          <img src="screenshots/components.png" alt="LoomBridge Raw Materials and Shared-SKU Pools management" loading="lazy" />
+          <figcaption class="preview-caption">
+            <h3>Raw Materials &amp; Shared-SKU Pools</h3>
+            <p>Track exact decimal stock (pcs, g, ml, m), thresholds, and inline restocks that fan out automatically.</p>
+          </figcaption>
+        </figure>
+        <figure class="preview-card">
+          <img src="screenshots/recipes.png" alt="LoomBridge Quick Shared-SKU Pool Builder and BOM Recipes" loading="lazy" />
+          <figcaption class="preview-caption">
+            <h3>BOM Recipes &amp; 1-Click Shared-SKU Pool Builder</h3>
+            <p>Link multiple variants to a shared blank pool or multi-component BOM with live drift &amp; bottleneck checks.</p>
+          </figcaption>
+        </figure>
+        <figure class="preview-card">
+          <img src="screenshots/audit-log.png" alt="LoomBridge Immutable Inventory and Webhook Audit Log with Echo Suppression" loading="lazy" />
+          <figcaption class="preview-caption">
+            <h3>Immutable Audit Log &amp; Loop-Free Echo Suppression</h3>
+            <p>Full traceability for every order deduction, CAS push, low-stock alert, and suppressed webhook echo.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
