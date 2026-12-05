@@ -38,43 +38,42 @@
 <body>
   <main class="container">
     <h1>LoomBridge Privacy Policy</h1>
-    <p><strong>Effective Date:</strong> November 29, 2026 &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:support@getloombridge.com">support@getloombridge.com</a></p>
+    <p><strong>Effective Date:</strong> December 5, 2026 &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:support@getloombridge.com">support@getloombridge.com</a></p>
 
     <p>
       LoomBridge ("we", "our") is independently built and operated in Queensland, Australia to provide
-      Etsy and Shopify catalog linking, pre-flight compliance validation, real-time inventory accuracy,
-      and order fulfillment synchronization solely for authorized store owners.
+      Shopify-native Raw Materials (Bill of Materials) and Shared-SKU real-time inventory synchronization
+      across Online Store and Shopify POS solely for authorized store owners.
     </p>
 
-    <h2>1. Official API Scopes &amp; Data Accessed</h2>
-    <p>LoomBridge accesses only the minimum data explicitly authorized by the shop owner via Etsy Open API v3 OAuth 2.0 (PKCE <code>S256</code>) and Shopify Token Exchange:</p>
+    <h2>1. Least-Privilege Shopify API Scopes &amp; Data Accessed</h2>
+    <p>LoomBridge accesses only the minimum operational data authorized by the merchant via Shopify Managed Installation and App Bridge Token Exchange:</p>
     <table>
       <thead>
-        <tr><th>Etsy Scope</th><th>Purpose</th></tr>
+        <tr><th>Shopify Scope</th><th>Purpose</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>shops_r</code></td><td>Read connected shop metadata, shipping profiles, and <code>readiness-state-definitions</code>.</td></tr>
-        <tr><td><code>listings_r</code></td><td>Read active/draft listings and SKUs for dry-run duplicate-free matching.</td></tr>
-        <tr><td><code>listings_w</code></td><td>Update inventory counts on linked listings and preserve sibling offering prices and processing profiles.</td></tr>
-        <tr><td><code>transactions_r</code></td><td>Read Etsy receipts so merchants can fulfill Etsy orders and deduct stock accurately to prevent oversells.</td></tr>
-        <tr><td><code>transactions_w</code></td><td>Write fulfillment carrier and tracking numbers back to Etsy buyer receipts promptly.</td></tr>
+        <tr><td><code>read_products</code></td><td>Read product titles, variants, and SKUs so merchants can assign BOM recipes and shared-SKU pools.</td></tr>
+        <tr><td><code>read_inventory</code></td><td>Read current available inventory quantities for Dry-Run previews, drift checks, and CAS conflict resolution.</td></tr>
+        <tr><td><code>write_inventory</code></td><td>Push recalculated sellable quantities atomically via <code>inventorySetQuantities</code> (CAS).</td></tr>
+        <tr><td><code>read_orders</code></td><td>Receive <code>orders/create</code> and <code>orders/cancelled</code> webhooks (variant IDs and quantities only) to deduct or restock components in real time.</td></tr>
+        <tr><td><code>read_locations</code></td><td>Identify active Shopify inventory locations for accurate stock updates.</td></tr>
       </tbody>
     </table>
 
-    <h2>2. Strict Restrictions &amp; Independent Ownership</h2>
+    <h2>2. Customer PII Minimization &amp; Strict Restrictions</h2>
     <ul>
-      <li>LoomBridge operates its own application infrastructure directly; API keys, secrets, and OAuth tokens are never submitted on behalf of, or shared with, third-party platforms or external vendors.</li>
-      <li>Data is processed exclusively to execute merchant-configured linking, compliance validation, and synchronization.</li>
-      <li>We <strong>never</strong> sell, lease, rent, or transfer Etsy or Shopify merchant or customer data to third parties or data brokers.</li>
-      <li>We <strong>never</strong> use Etsy or Shopify API data to train, fine-tune, or evaluate AI or machine learning models.</li>
-      <li>We <strong>never</strong> aggregate or expose private seller metrics across accounts, and never scrape Etsy or Shopify web pages.</li>
+      <li><strong>Zero Customer PII Stored:</strong> Order webhook payloads are immediately sanitized to retain only non-PII operational fields (order ID, order number, line-item variant IDs, SKUs, and quantities). Customer names, emails, phone numbers, and shipping addresses are stripped and never stored.</li>
+      <li>Data is processed exclusively to execute merchant-configured BOM calculations and inventory synchronization.</li>
+      <li>We <strong>never</strong> sell, lease, rent, or transfer Shopify merchant or customer data to third parties or data brokers.</li>
+      <li>We <strong>never</strong> use Shopify API data to train, fine-tune, or evaluate AI or machine learning models.</li>
     </ul>
 
-    <h2>3. Storage, Security &amp; Retention</h2>
+    <h2>3. Storage, Security &amp; Automatic Retention Purge</h2>
     <ul>
-      <li>All OAuth access and refresh tokens are encrypted at rest using authenticated symmetric encryption (Fernet) with keys stored outside the database.</li>
-      <li>Cached catalog snapshots are isolated per shop solely for dry-run diffing and pre-flight validation.</li>
-      <li><strong>Automatic Purge:</strong> Upon app uninstallation or Etsy disconnection—including Shopify GDPR webhooks (<code>customers/data_request</code>, <code>customers/redact</code>, <code>shop/redact</code>)—all tokens, catalog snapshots, links, and shop records are deleted.</li>
+      <li>All Shopify offline access and refresh tokens are encrypted at rest using authenticated symmetric encryption (Fernet) with keys stored outside the database.</li>
+      <li>Component pools, BOM recipes, and cached variant snapshots are strictly isolated per shop.</li>
+      <li><strong>Automatic Purge:</strong> Upon app uninstallation or mandatory Shopify GDPR compliance webhooks (<code>customers/data_request</code>, <code>customers/redact</code>, <code>shop/redact</code>), all tokens, components, BOM recipes, snapshots, audit logs, and shop records are permanently deleted.</li>
     </ul>
 
     <h2>4. Contact &amp; Data Requests</h2>
@@ -85,7 +84,6 @@
 
     <div class="footer">
       <p><a href="index.html">← Back to LoomBridge</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Service</a></p>
-      <p><strong>The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy.</strong></p>
     </div>
   </main>
 </body>

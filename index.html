@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LoomBridge — Real-Time Inventory Sync &amp; Compliance Guardrails for Etsy &amp; Shopify Sellers</title>
+  <title>LoomBridge — Raw Materials (BOM) &amp; Shared-SKU Real-Time Inventory Engine for Shopify</title>
   <style>
     :root {
       --bg: #f6f6f7;
@@ -25,7 +25,7 @@
       line-height: 1.6;
     }
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -73,12 +73,12 @@
       font-size: 2.35rem;
       line-height: 1.2;
       margin: 0 auto 16px;
-      max-width: 820px;
+      max-width: 840px;
     }
     .subtitle {
       font-size: 1.08rem;
       color: var(--muted);
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto 28px;
     }
     .cta-row {
@@ -118,7 +118,7 @@
     }
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
     }
     .card {
@@ -126,6 +126,10 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
+    }
+    .card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(0, 128, 96, 0.08);
     }
     .card h3 { margin-top: 0; font-size: 1.12rem; }
     .card p { color: var(--muted); margin-bottom: 0; font-size: 0.95rem; }
@@ -140,15 +144,15 @@
       margin-bottom: 10px;
     }
     .price {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 700;
       margin: 8px 0;
     }
-    .price span { font-size: 0.95rem; color: var(--muted); font-weight: 400; }
+    .price span { font-size: 0.92rem; color: var(--muted); font-weight: 400; }
     ul.clean {
       padding-left: 18px;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       margin: 12px 0 0;
     }
     ul.clean li { margin-bottom: 6px; }
@@ -162,36 +166,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
-    }
-    .preview-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    .preview-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 10px rgba(31, 41, 51, 0.05);
-    }
-    .preview-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-bottom: 1px solid var(--border);
-    }
-    .preview-caption {
-      padding: 16px 20px;
-    }
-    .preview-caption h3 {
-      margin: 0 0 4px;
-      font-size: 1.05rem;
-    }
-    .preview-caption p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
     }
     .waitlist-box {
       background: var(--surface);
@@ -243,11 +217,6 @@
       text-align: center;
     }
     footer a { color: var(--muted); margin: 0 10px; }
-    .disclaimer {
-      margin-top: 12px;
-      font-weight: 600;
-      color: var(--text);
-    }
   </style>
 </head>
 <body>
@@ -257,7 +226,6 @@
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#workflow">How It Works</a>
-        <a href="#preview">Preview</a>
         <a href="#pricing">Pricing</a>
         <a href="#security">Security</a>
         <a href="privacy.html">Privacy</a>
@@ -268,160 +236,134 @@
 
   <main class="container">
     <section class="hero">
-      <div class="pill">Built for Independent Etsy &amp; Shopify Sellers</div>
-      <h1>Keep Your Etsy &amp; Shopify Inventory Accurate in Real Time — Without Oversells or Duplicate Listings</h1>
+      <div class="pill">100% Shopify-Native · Embedded in Shopify Admin · Online + Shopify POS</div>
+      <h1>Real-Time Raw Materials (BOM) &amp; Shared-SKU Inventory Engine for Shopify</h1>
       <p class="subtitle">
-        LoomBridge is an independently developed Etsy Open API v3 and Shopify embedded operations utility
-        that links existing Etsy listings safely by SKU, validates Etsy <code>readiness_state_id</code>
-        processing profiles and variation rules before any write, protects Etsy titles and prices with
-        default locks, and syncs shipping tracking back to Etsy buyers promptly.
+        Stop overselling shared blanks, bundles, and handmade goods. LoomBridge tracks your raw
+        materials and shared-SKU pools with exact decimal precision, recalculates every dependent
+        Shopify variant in real time across Online Store and Shopify POS using loop-free CAS
+        writes (<code>inventorySetQuantities</code>), and alerts you before bottleneck components run out.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#early-access">Join Early Access</a>
+        <a class="btn btn-primary" href="#early-access">Start Free (Up to 15 Recipes)</a>
         <a class="btn btn-secondary" href="https://app.getloombridge.com/health">Service Status</a>
-        <a class="btn btn-secondary" href="https://github.com/loombridge-app">GitHub Organization</a>
+        <a class="btn btn-secondary" href="https://github.com/loombridge-app">GitHub</a>
       </div>
     </section>
 
     <section id="features" class="section">
-      <h2 class="section-title">Engineered for Etsy Shop Accuracy &amp; Buyer Trust</h2>
+      <h2 class="section-title">Built for Makers, Apparel Brands, Roasters &amp; Kit Sellers</h2>
       <div class="grid-3">
         <div class="card">
-          <h3>Zero-Duplicate SKU Linker</h3>
+          <h3>Raw Material Pools &amp; BOM Recipes</h3>
           <p>
-            Dry-run matching links a seller's existing Etsy listings via exact SKU, normalized SKU, or
-            merchant-reviewed title similarity—preserving established Etsy listings, buyer reviews, and
-            SEO without creating accidental duplicates.
+            Define exact Bills of Materials using whole units (<code>pcs</code>) or fractional
+            raw materials (<code>g</code>, <code>ml</code>, <code>m</code>) with zero floating-point
+            drift. Automatically compute max sellable stock and highlight bottleneck components.
           </p>
         </div>
         <div class="card">
-          <h3>Etsy v3 Pre-Flight Validation</h3>
+          <h3>1-Click Shared-SKU Pools</h3>
           <p>
-            Verifies Etsy Open API v3 requirements before any live write runs: active processing profiles
-            (<code>readiness_state_id</code>), shipping profiles, duplicate SKU checks, and Etsy's
-            2-variation structure limit.
+            Selling 5 printed designs on the same blank hoodie, or single items alongside 2-pack
+            gift boxes? Link multiple Shopify variants to one shared pool so every Online or POS
+            order deducts the pool and updates all sibling variants immediately.
           </p>
         </div>
         <div class="card">
-          <h3>Fulfillment &amp; Margin Guardrails</h3>
+          <h3>Loop-Free CAS Sync &amp; Dry-Run Safety</h3>
           <p>
-            Inventory updates run idempotently to prevent overselling and order cancellations while Price
-            and Title Overwrite locks stay OFF by default, and Shopify tracking numbers sync back to
-            Etsy receipts on fulfillment.
+            Every live push uses Shopify's atomic <code>inventorySetQuantities</code> CAS API with
+            outbound echo suppression—eliminating infinite webhook loops and double-deductions.
+            Preview every change in Dry-Run Mode and review an immutable audit log.
           </p>
         </div>
       </div>
     </section>
 
     <section id="workflow" class="section">
-      <h2 class="section-title">How LoomBridge Works (Official OAuth 2.0 + PKCE Flow)</h2>
+      <h2 class="section-title">How LoomBridge Keeps Your Stock Converged</h2>
       <div class="grid-4">
         <div class="card">
           <span class="step-badge">Step 1</span>
-          <h3>Shop-Owner OAuth 2.0</h3>
+          <h3>Import Shopify Catalog</h3>
           <p>
-            Merchants authorize their own Etsy shop via official Etsy Open API v3 OAuth 2.0 with PKCE
-            (<code>S256</code>) and CSRF state checks, paired with Shopify Admin Token Exchange.
+            One-click GraphQL Admin API (<code>2026-10</code>) catalog import pulls your products,
+            variants, and active Shopify locations directly inside Shopify Admin.
           </p>
         </div>
         <div class="card">
           <span class="step-badge">Step 2</span>
-          <h3>Dry-Run Linking Preview</h3>
+          <h3>Create Pools &amp; BOMs</h3>
           <p>
-            LoomBridge starts in read-only Dry-Run Mode and presents every proposed SKU link for merchant
-            approval before any quantity or fulfillment write is enabled.
+            Add raw materials with low-stock thresholds, optionally link Shopify-backed blanks,
+            and assign BOM recipes or 1-click Shared-SKU pools to your variants.
           </p>
         </div>
         <div class="card">
           <span class="step-badge">Step 3</span>
-          <h3>Compliance Pre-Flight</h3>
+          <h3>Preview in Dry-Run</h3>
           <p>
-            Reads <code>readiness-state-definitions</code> and listing inventory offerings so every
-            subsequent <code>updateListingInventory</code> call keeps sibling offerings, prices, and
-            processing profiles intact.
+            Dry-Run Mode is ON by default. Inspect exact <code>current → target</code> inventory
+            diffs and bottleneck components before enabling live CAS writes.
           </p>
         </div>
         <div class="card">
           <span class="step-badge">Step 4</span>
-          <h3>Real-Time Sync &amp; Audit</h3>
+          <h3>Real-Time Online + POS</h3>
           <p>
-            Idempotent webhook processing prevents double deductions, routes Etsy orders to merchant
-            fulfillment, pushes tracking back to Etsy buyers, and records every event in an audit log.
+            Every <code>orders/create</code> deducts components atomically, updates all sibling
+            variants, suppresses webhook echoes, auto-restocks on cancellations, and fires low-stock alerts.
           </p>
         </div>
       </div>
     </section>
 
-    <section id="preview" class="section">
-      <h2 class="section-title">Live Product Preview</h2>
-      <div class="preview-grid">
-        <figure class="preview-card" style="margin:0;">
-          <img src="screenshots/dashboard.png" alt="LoomBridge Dashboard, Sync Safety Guardrails, and Shopify Billing plans" loading="lazy" />
-          <figcaption class="preview-caption">
-            <h3>Dashboard, Safety Guardrails &amp; Shopify Billing</h3>
-            <p>
-              Dry-Run Mode, Price Overwrite Lock, and Title Overwrite Lock stay enforced in the backend while merchants
-              review readiness scores, connect Etsy OAuth, and manage SKU sync tiers.
-            </p>
-          </figcaption>
-        </figure>
-        <figure class="preview-card" style="margin:0;">
-          <img src="screenshots/linker.png" alt="LoomBridge Zero-Duplicate SKU Linker dry-run preview table" loading="lazy" />
-          <figcaption class="preview-caption">
-            <h3>Zero-Duplicate SKU Linker (Dry-Run Diff Preview)</h3>
-            <p>
-              Links existing Etsy listings by exact SKU, normalized SKU, or merchant-approved similarity with
-              per-item stock deltas and upfront fee transparency before any write occurs.
-            </p>
-          </figcaption>
-        </figure>
-        <figure class="preview-card" style="margin:0;">
-          <img src="screenshots/preflight.png" alt="LoomBridge Etsy Open API v3 Pre-Flight Validator checking readiness_state_id and variations" loading="lazy" />
-          <figcaption class="preview-caption">
-            <h3>Etsy Open API v3 Pre-Flight Validator (<code>readiness_state_id</code> &amp; 2-Variation Guard)</h3>
-            <p>
-              Validates Etsy processing profiles (<code>readiness_state_id</code>), missing SKUs, digital vs.
-              physical readiness rules, and 2-variation limits before live inventory updates run.
-            </p>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section id="pricing" class="section">
-      <h2 class="section-title">Predictable Flat SKU Pricing — Zero Order Overages</h2>
-      <div class="grid-3">
+      <h2 class="section-title">Simple Recipe Pricing — Unlimited Orders &amp; POS</h2>
+      <div class="grid-4">
+        <div class="card highlight">
+          <h3>Free</h3>
+          <div class="price">$0 <span>forever</span></div>
+          <p>Start free and verify real-time BOM &amp; Shared-SKU sync on your store.</p>
+          <ul class="clean">
+            <li>Up to 15 BOM recipes or shared-SKU variants</li>
+            <li>Real-time Online + Shopify POS sync</li>
+            <li>Dry-Run Preview &amp; Audit Log</li>
+            <li>Low-Stock Component Alerts</li>
+          </ul>
+        </div>
         <div class="card">
           <h3>Starter</h3>
-          <div class="price">$19 <span>USD / mo</span></div>
-          <p>For independent makers &amp; studios keeping Etsy and Shopify stock aligned.</p>
+          <div class="price">$29 <span>USD / mo</span></div>
+          <p>For growing studios, candle makers, and apparel print shops.</p>
           <ul class="clean">
-            <li>Up to 500 synced SKUs</li>
-            <li>Unlimited Etsy &amp; Shopify orders</li>
-            <li>Zero-Duplicate Dry-Run Linker</li>
-            <li>Etsy <code>readiness_state_id</code> Pre-Flight Audit</li>
+            <li>Up to 150 BOM recipes or shared-SKU variants</li>
+            <li>Unlimited raw material &amp; component pools</li>
+            <li>Loop-free CAS sync + auto-restock on cancel</li>
+            <li>Native Shopify Billing API</li>
           </ul>
         </div>
         <div class="card">
           <h3>Growth</h3>
-          <div class="price">$39 <span>USD / mo</span></div>
-          <p>For active multi-variant catalogs scaling accurately across channels.</p>
+          <div class="price">$79 <span>USD / mo</span></div>
+          <p>For multi-variant brands with deep shared blank &amp; kit catalogs.</p>
           <ul class="clean">
-            <li>Up to 2,500 synced SKUs</li>
-            <li>Unlimited orders &amp; tracking sync</li>
-            <li>Sub-minute webhook inventory sync</li>
-            <li>Safe 2-variation flattening helper</li>
+            <li>Up to 750 BOM recipes or shared-SKU variants</li>
+            <li>Fractional raw material units (g, ml, m)</li>
+            <li>Shopify-backed blank auto-fanout</li>
+            <li>Priority email support</li>
           </ul>
         </div>
         <div class="card">
           <h3>Scale</h3>
-          <div class="price">$79 <span>USD / mo</span></div>
-          <p>For established multi-location handmade &amp; vintage studios.</p>
+          <div class="price">$149 <span>USD / mo</span></div>
+          <p>For high-SKU operations and multi-line manufacturers on Shopify.</p>
           <ul class="clean">
-            <li>Unlimited synced SKUs &amp; orders</li>
-            <li>Multi-location inventory routing</li>
-            <li>Full immutable sync audit trail</li>
-            <li>Native Shopify Billing API</li>
+            <li>Unlimited BOM recipes &amp; shared-SKU variants</li>
+            <li>Unlimited raw material pools</li>
+            <li>Full immutable sync &amp; webhook audit trail</li>
+            <li>Priority engineering support</li>
           </ul>
         </div>
       </div>
@@ -430,32 +372,28 @@
     <section id="security" class="section">
       <div class="two-col">
         <div class="compliance-box">
-          <h2 style="margin-top:0;">API Compliance &amp; Data Protection</h2>
+          <h2 style="margin-top:0;">Shopify-Native Security &amp; Least-Privilege Scopes</h2>
           <p style="color:var(--muted); margin-bottom:8px;">
-            LoomBridge connects strictly through official <strong>Etsy Open API v3 (OAuth 2.0 + PKCE S256)</strong>
-            and <strong>Shopify GraphQL Admin API (2026-10)</strong> endpoints.
+            LoomBridge runs exclusively on official <strong>Shopify GraphQL Admin API (2026-10)</strong>
+            and App Bridge Token Exchange with zero external marketplace dependencies.
           </p>
           <ul class="clean">
-            <li>No web scraping, headless browsers, or unauthorized automation.</li>
-            <li>No sale, rental, or transfer of Etsy or Shopify merchant/buyer data to third parties.</li>
-            <li>No training or evaluation of AI or ML models using marketplace data.</li>
-            <li>OAuth tokens encrypted at rest (Fernet) and purged automatically on uninstall/disconnect.</li>
+            <li>Least-privilege scopes only: <code>read_products</code>, <code>read_inventory</code>, <code>write_inventory</code>, <code>read_orders</code>, <code>read_locations</code>.</li>
+            <li>Customer PII is stripped from order webhooks before any operational audit log is stored.</li>
+            <li>Offline tokens are encrypted at rest (Fernet) and purged automatically on uninstall or GDPR <code>shop/redact</code>.</li>
+            <li>Zero sale of merchant data and zero AI/ML training on store inventory or orders.</li>
           </ul>
-          <p class="disclaimer" style="margin-bottom:0;">
-            The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy.
-          </p>
         </div>
 
         <div class="compliance-box">
           <h2 style="margin-top:0;">Independent Developer &amp; Operations</h2>
           <p style="color:var(--muted); margin-top:0;">
-            LoomBridge is independently designed, engineered, and operated in Queensland, Australia. We own and
-            maintain the entire codebase and cloud infrastructure directly — API keys and seller OAuth credentials
-            are never submitted on behalf of, or shared with, any third-party platform or vendor.
+            LoomBridge is independently designed, engineered, and operated in Queensland, Australia.
+            We own and maintain the entire codebase and cloud infrastructure directly.
           </p>
           <ul class="clean">
             <li><strong>Developer &amp; Operator:</strong> LoomBridge (Luca Panozzo, Queensland, Australia)</li>
-            <li><strong>Production API Runtime:</strong> <code>https://app.getloombridge.com</code></li>
+            <li><strong>Production Runtime:</strong> <code>https://app.getloombridge.com</code></li>
             <li><strong>Support &amp; Security Contact:</strong> <a href="mailto:support@getloombridge.com">support@getloombridge.com</a></li>
             <li><strong>Documentation:</strong> <a href="privacy.html">Privacy Policy</a> &amp; <a href="terms.html">Terms of Service</a></li>
           </ul>
@@ -465,10 +403,10 @@
 
     <section id="early-access" class="section">
       <div class="waitlist-box">
-        <h2 style="margin-top:0; margin-bottom:6px;">Join LoomBridge Early Access (Free Beta Cohort)</h2>
+        <h2 style="margin-top:0; margin-bottom:6px;">Get Early Access (Free Tier Forever for up to 15 Recipes)</h2>
         <p style="color:var(--muted); margin-top:0;">
-          Want hands-on help linking your existing Etsy listings and Shopify catalog cleanly without duplicates?
-          Enter your store details below or email <a href="mailto:support@getloombridge.com">support@getloombridge.com</a>.
+          Want early access as we launch on the Shopify App Store? Drop your store details below
+          or email <a href="mailto:support@getloombridge.com">support@getloombridge.com</a>.
         </p>
         <form id="waitlist-form">
           <div class="waitlist-grid">
@@ -481,21 +419,17 @@
               <input id="wl-shopify" name="shopify_store_url" type="text" placeholder="yourstudio.myshopify.com" />
             </div>
             <div class="field">
-              <label for="wl-etsy">Etsy Shop Name (optional)</label>
-              <input id="wl-etsy" name="etsy_shop_name" type="text" placeholder="YourEtsyShop" />
-            </div>
-            <div class="field">
-              <label for="wl-skus">Approximate Catalog Size</label>
+              <label for="wl-skus">Estimated Recipes / Shared SKUs</label>
               <select id="wl-skus" name="sku_count_band">
-                <option value="Under 50 SKUs">Under 50 SKUs</option>
-                <option value="50-500 SKUs" selected>50–500 SKUs</option>
-                <option value="500-2,500 SKUs">500–2,500 SKUs</option>
-                <option value="2,500+ SKUs">2,500+ SKUs</option>
+                <option value="Under 15 recipes (Free)">Under 15 recipes (Free)</option>
+                <option value="15-150 recipes (Starter)" selected>15–150 recipes (Starter)</option>
+                <option value="150-750 recipes (Growth)">150–750 recipes (Growth)</option>
+                <option value="750+ recipes (Scale)">750+ recipes (Scale)</option>
               </select>
             </div>
           </div>
           <div style="margin-top:16px;">
-            <button id="wl-submit" type="submit" class="btn btn-primary">Request Beta Access</button>
+            <button id="wl-submit" type="submit" class="btn btn-primary">Request Early Access</button>
           </div>
           <div id="wl-status" class="waitlist-status" aria-live="polite"></div>
         </form>
@@ -518,7 +452,6 @@
         var payload = {
           email: document.getElementById("wl-email").value.trim(),
           shopify_store_url: document.getElementById("wl-shopify").value.trim() || null,
-          etsy_shop_name: document.getElementById("wl-etsy").value.trim() || null,
           sku_count_band: document.getElementById("wl-skus").value,
           source: "getloombridge.com"
         };
@@ -540,7 +473,7 @@
           statusEl.textContent = "Could not reach waitlist API (" + (err && err.message ? err.message : "network error") + "). Please email support@getloombridge.com directly.";
         } finally {
           btn.disabled = false;
-          btn.textContent = "Request Beta Access";
+          btn.textContent = "Request Early Access";
         }
       });
     })();
@@ -554,8 +487,8 @@
         <a href="terms.html">Terms of Service</a>
         <a href="mailto:support@getloombridge.com">support@getloombridge.com</a>
       </div>
-      <p class="disclaimer">
-        The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy.
+      <p style="margin-top:10px;">
+        © 2026 LoomBridge · Independently built in Queensland, Australia for Shopify merchants.
       </p>
     </div>
   </footer>
