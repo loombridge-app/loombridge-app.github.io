@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared Blank Apparel Inventory Sync for Shopify — LoomBridge</title>
+  <meta name="description" content="Share one physical blank tee, hoodie, or mug pool across multiple Shopify product designs and multi-packs. Real-time Online + Shopify POS sync with atomic CAS writes. Free up to 15 shared SKUs." />
+  <link rel="canonical" href="https://getloombridge.com/shared-blank-inventory-shopify.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Shared Blank Apparel Inventory Sync for Shopify — LoomBridge" />
+  <meta property="og:description" content="Stop overselling blank tees and hoodies shared across multiple Shopify listings. Link them to one pool in one click — free forever up to 15 recipes." />
+  <meta property="og:url" content="https://getloombridge.com/shared-blank-inventory-shopify.html" />
+  <meta property="og:image" content="https://getloombridge.com/screenshots/recipes.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg:#f6f6f7; --surface:#fff; --text:#1f2933; --muted:#52606d; --accent:#008060; --accent-dark:#006e52; --border:#e1e3e5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .container { max-width:860px; margin:0 auto; padding:0 20px; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 0; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-weight:700; font-size:1.15rem; color:var(--text); text-decoration:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:0.94rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:32px; margin:28px 0; }
+    h1 { margin-top:0; font-size:2rem; line-height:1.25; }
+    h2 { margin-top:26px; font-size:1.25rem; }
+    p, li { color:var(--muted); }
+    .btn { display:inline-block; padding:12px 22px; border-radius:8px; font-weight:600; text-decoration:none; background:var(--accent); color:#fff; margin-top:8px; }
+    .btn:hover { background:var(--accent-dark); }
+    img { width:100%; height:auto; border:1px solid var(--border); border-radius:8px; margin-top:16px; }
+    footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 0; text-align:center; font-size:0.88rem; color:var(--muted); margin-top:40px; }
+    footer a { color:var(--muted); margin:0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">LoomBridge</a>
+      <nav class="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+        <a href="shopify-pos-bundle-sync.html">POS Bundles</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="https://apps.shopify.com/loombridge" style="color:var(--accent); font-weight:600;">Install App</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <article class="card">
+      <h1>Share One Blank Tee or Hoodie Pool Across Multiple Shopify Listings</h1>
+      <p>
+        Shopify tracks inventory separately on every product variant. If you sell five graphic prints
+        printed to order on the same <strong>Black / M Blank Hoodie</strong> — plus a 2-pack gift box —
+        selling one design never deducts stock from the other four, causing oversells and rushed cancellations.
+      </p>
+      <a class="btn" href="https://apps.shopify.com/loombridge">Install LoomBridge Free (Up to 15 Recipes)</a>
+
+      <h2>How LoomBridge Solves Shared Blanks</h2>
+      <ul>
+        <li><strong>1-Click Shared-SKU Pool Builder:</strong> Select 2 or more Shopify variants and tie them to one master blank pool (e.g., <code>24 pcs</code> of Blank Hoodie Black M).</li>
+        <li><strong>Multipliers for Multi-Packs:</strong> Set single designs to consume <code>1</code> blank and 2-pack gift boxes to consume <code>2</code> blanks plus <code>1</code> gift box.</li>
+        <li><strong>Instant Online + Shopify POS Fan-Out:</strong> Every order deducts the master pool and pushes updated sellable stock to all sibling variants using atomic <code>inventorySetQuantities</code> CAS writes.</li>
+        <li><strong>Loop-Free Echo Suppression &amp; Low-Stock Alerts:</strong> Prevents double-deductions on webhooks and flags low blank counts before you sell out.</li>
+      </ul>
+
+      <img src="screenshots/recipes.png" alt="LoomBridge Quick Shared-SKU Pool Builder inside Shopify Admin" loading="lazy" />
+
+      <h2>Pricing</h2>
+      <p>
+        Free forever for up to <strong>15 BOM recipes or shared-SKU variants</strong>. Paid plans start at
+        <strong>$29 USD/mo</strong> (Starter, 150 recipes) with unlimited Online Store and Shopify POS orders.
+      </p>
+      <a class="btn" href="https://apps.shopify.com/loombridge">Install on Shopify App Store</a>
+    </article>
+  </main>
+  <footer>
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="shared-blank-inventory-shopify.html">Shared Blanks</a>
+      <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+      <a href="shopify-pos-bundle-sync.html">POS Bundles</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <p style="margin-top:10px;">© 2026 LoomBridge · Queensland, Australia · <a href="mailto:support@getloombridge.com">support@getloombridge.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
