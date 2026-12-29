@@ -261,6 +261,7 @@
         <a href="#security">Security</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
+        <a href="https://apps.shopify.com/loombridge" style="color:var(--accent); font-weight:600;">Install App</a>
       </nav>
     </div>
   </header>
@@ -276,9 +277,9 @@
         writes (<code>inventorySetQuantities</code>), and alerts you before bottleneck components run out.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#early-access">Start Free (Up to 15 Recipes)</a>
-        <a class="btn btn-secondary" href="https://app.getloombridge.com/health">Service Status</a>
-        <a class="btn btn-secondary" href="https://github.com/loombridge-app">GitHub</a>
+        <a class="btn btn-primary" href="https://apps.shopify.com/loombridge">Install on Shopify App Store (Free)</a>
+        <a class="btn btn-secondary" href="#pricing">View Pricing</a>
+        <a class="btn btn-secondary" href="#early-access">Onboarding Help</a>
       </div>
     </section>
 
@@ -468,11 +469,15 @@
 
     <section id="early-access" class="section">
       <div class="waitlist-box">
-        <h2 style="margin-top:0; margin-bottom:6px;">Get Early Access (Free Tier Forever for up to 15 Recipes)</h2>
+        <h2 style="margin-top:0; margin-bottom:6px;">Now Live on the Shopify App Store — Free Tier Forever (Up to 15 Recipes)</h2>
         <p style="color:var(--muted); margin-top:0;">
-          Want early access as we launch on the Shopify App Store? Drop your store details below
-          or email <a href="mailto:support@getloombridge.com">support@getloombridge.com</a>.
+          Install LoomBridge directly in your Shopify Admin in under a minute, or leave your store
+          details below for free onboarding and migration help from
+          <a href="mailto:support@getloombridge.com">support@getloombridge.com</a>.
         </p>
+        <div style="margin:16px 0 22px;">
+          <a class="btn btn-primary" href="https://apps.shopify.com/loombridge">Install on Shopify App Store</a>
+        </div>
         <form id="waitlist-form">
           <div class="waitlist-grid">
             <div class="field">
@@ -494,7 +499,7 @@
             </div>
           </div>
           <div style="margin-top:16px;">
-            <button id="wl-submit" type="submit" class="btn btn-primary">Request Early Access</button>
+            <button id="wl-submit" type="submit" class="btn btn-secondary">Request Onboarding Help</button>
           </div>
           <div id="wl-status" class="waitlist-status" aria-live="polite"></div>
         </form>
@@ -538,7 +543,7 @@
           statusEl.textContent = "Could not reach waitlist API (" + (err && err.message ? err.message : "network error") + "). Please email support@getloombridge.com directly.";
         } finally {
           btn.disabled = false;
-          btn.textContent = "Request Early Access";
+          btn.textContent = "Request Onboarding Help";
         }
       });
     })();
