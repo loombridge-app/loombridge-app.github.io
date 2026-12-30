@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfume Decant Inventory Tracking for Shopify (ml Shared Bottle) — LoomBridge</title>
+  <meta name="description" content="Track 2ml, 5ml, and 10ml perfume decants pouring from a single 100ml master bottle on Shopify. Exact decimal ml deduction across Online Store and Shopify POS with oversell blocking. Free up to 15 recipes." />
+  <link rel="canonical" href="https://getloombridge.com/perfume-decant-inventory-shopify.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Perfume Decant Inventory Tracking for Shopify (ml Shared Bottle) — LoomBridge" />
+  <meta property="og:description" content="Deduct exact ml from one 100ml fragrance bottle whenever a 2ml, 5ml, or 10ml decant sells on Shopify. Prevent oversells automatically." />
+  <meta property="og:url" content="https://getloombridge.com/perfume-decant-inventory-shopify.html" />
+  <meta property="og:image" content="https://getloombridge.com/screenshots/components.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg:#f6f6f7; --surface:#fff; --text:#1f2933; --muted:#52606d; --accent:#008060; --accent-dark:#006e52; --border:#e1e3e5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .container { max-width:860px; margin:0 auto; padding:0 20px; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 0; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-weight:700; font-size:1.15rem; color:var(--text); text-decoration:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:0.94rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:32px; margin:28px 0; }
+    h1 { margin-top:0; font-size:2rem; line-height:1.25; }
+    h2 { margin-top:26px; font-size:1.25rem; }
+    p, li { color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin:14px 0 20px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; font-size:0.94rem; }
+    th { background:#f9fafb; color:var(--text); }
+    .btn { display:inline-block; padding:12px 22px; border-radius:8px; font-weight:600; text-decoration:none; background:var(--accent); color:#fff; margin-top:8px; }
+    .btn:hover { background:var(--accent-dark); }
+    img { width:100%; height:auto; border:1px solid var(--border); border-radius:8px; margin-top:16px; }
+    footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 0; text-align:center; font-size:0.88rem; color:var(--muted); margin-top:40px; }
+    footer a { color:var(--muted); margin:0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">LoomBridge</a>
+      <nav class="nav-links">
+        <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+        <a href="candle-wax-raw-materials-shopify.html">Candle Studios</a>
+        <a href="shared-blank-inventory-shopify.html">Shared Blanks</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="https://apps.shopify.com/loombridge" style="color:var(--accent); font-weight:600;">Install App</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <article class="card">
+      <h1>Perfume Decant Inventory Tracking on Shopify (2ml, 5ml &amp; 10ml from One Shared Bottle)</h1>
+      <p>
+        Standard Shopify bundle apps expect whole 1:1 kits. If you pour <strong>2ml, 5ml, and 10ml perfume decants</strong>
+        from one <strong>100ml master flacon</strong>, Shopify can't natively deduct millilitres or recalculate how many
+        of each decant size remain sellable — leaving you manually editing counts after every sale.
+      </p>
+      <a class="btn" href="https://apps.shopify.com/loombridge">Install LoomBridge Free (Up to 15 Recipes)</a>
+
+      <h2>Example: 100ml Master Bottle Setup</h2>
+      <table>
+        <thead>
+          <tr><th>Shopify Variant</th><th>Raw Material Pool</th><th>Deducted per Order</th><th>Max Sellable (at 100 ml)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2ml Sample Atomizer</td><td>100ml Fragrance Bottle (<code>ml</code>)</td><td><code>2 ml</code> + <code>1</code> 2ml vial</td><td><code>50</code></td></tr>
+          <tr><td>5ml Travel Spray</td><td>100ml Fragrance Bottle (<code>ml</code>)</td><td><code>5 ml</code> + <code>1</code> 5ml vial</td><td><code>20</code></td></tr>
+          <tr><td>10ml Decant</td><td>100ml Fragrance Bottle (<code>ml</code>)</td><td><code>10 ml</code> + <code>1</code> 10ml vial</td><td><code>10</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        Sell one <code>10ml</code> decant and LoomBridge immediately deducts <code>10 ml</code> (leaving <code>90 ml</code>)
+        and pushes updated sellable stock to Shopify via atomic <code>inventorySetQuantities</code> CAS writes:
+        <code>2ml → 45</code>, <code>5ml → 18</code>, <code>10ml → 9</code> — automatically blocking oversells when the bottle drops below a variant's size.
+      </p>
+
+      <h2>Built for Fragrance &amp; Decant Shops</h2>
+      <ul>
+        <li><strong>Exact Decimal <code>ml</code> Math:</strong> Zero floating-point drift on fractional pours (even <code>0.5 ml</code> or <code>1.5 ml</code> vials).</li>
+        <li><strong>Multi-Component Bottlenecks:</strong> Track the master bottle <em>and</em> empty glass atomizers/caps/labels together — LoomBridge flags whichever runs out first.</li>
+        <li><strong>Online Store + Shopify POS:</strong> Every pop-up or in-store sale updates online decant stock in real time with loop-free echo suppression.</li>
+        <li><strong>Low-Stock Bottle Alerts:</strong> Get warned on your dashboard before a popular fragrance runs dry.</li>
+      </ul>
+
+      <img src="screenshots/components.png" alt="LoomBridge raw material ml pool tracking inside Shopify Admin" loading="lazy" />
+
+      <h2>Pricing</h2>
+      <p>
+        Free forever for up to <strong>15 BOM recipes or shared-SKU variants</strong>. Paid plans start at
+        <strong>$29 USD/mo</strong> (Starter, 150 recipes) with unlimited Online Store and Shopify POS orders.
+      </p>
+      <a class="btn" href="https://apps.shopify.com/loombridge">Install on Shopify App Store</a>
+    </article>
+  </main>
+  <footer>
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+      <a href="candle-wax-raw-materials-shopify.html">Candle Studios</a>
+      <a href="shared-blank-inventory-shopify.html">Shared Blanks</a>
+      <a href="shopify-pos-bundle-sync.html">POS Bundles</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <p style="margin-top:10px;">© 2026 LoomBridge · Queensland, Australia · <a href="mailto:support@getloombridge.com">support@getloombridge.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
