@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Pack &amp; Case-Pack Shared Inventory Sync for Shopify — LoomBridge</title>
+  <meta name="description" content="Sync singles, 2-packs, 6-packs, 12-packs, and variety bundles from one shared unit pool on Shopify Online Store &amp; POS. Loop-free CAS writes, free up to 15 recipes." />
+  <link rel="canonical" href="https://getloombridge.com/multi-pack-bundle-inventory-shopify.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Multi-Pack &amp; Case-Pack Shared Inventory Sync for Shopify — LoomBridge" />
+  <meta property="og:description" content="Stop overselling when customers buy singles, 3-packs, 6-packs, or case packs from the same Shopify stock pool — real-time Online &amp; POS sync." />
+  <meta property="og:url" content="https://getloombridge.com/multi-pack-bundle-inventory-shopify.html" />
+  <meta property="og:image" content="https://getloombridge.com/screenshots/overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg:#f6f6f7; --surface:#fff; --text:#1f2933; --muted:#52606d; --accent:#008060; --accent-dark:#006e52; --border:#e1e3e5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .container { max-width:860px; margin:0 auto; padding:0 20px; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 0; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-weight:700; font-size:1.15rem; color:var(--text); text-decoration:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:0.94rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:32px; margin:28px 0; }
+    h1 { margin-top:0; font-size:2rem; line-height:1.25; }
+    h2 { margin-top:26px; font-size:1.25rem; }
+    p, li { color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin:14px 0 20px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; font-size:0.94rem; }
+    th { background:#f9fafb; color:var(--text); }
+    .btn { display:inline-block; padding:12px 22px; border-radius:8px; font-weight:600; text-decoration:none; background:var(--accent); color:#fff; margin-top:8px; }
+    .btn:hover { background:var(--accent-dark); }
+    img { width:100%; height:auto; border:1px solid var(--border); border-radius:8px; margin-top:16px; }
+    footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 0; text-align:center; font-size:0.88rem; color:var(--muted); margin-top:40px; }
+    footer a { color:var(--muted); margin:0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">LoomBridge</a>
+      <nav class="nav-links">
+        <a href="shared-blank-inventory-shopify.html">Shared Blanks</a>
+        <a href="shopify-pos-bundle-sync.html">POS Bundles</a>
+        <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="https://apps.shopify.com/loombridge" style="color:var(--accent); font-weight:600;">Install App</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <article class="card">
+      <h1>Multi-Pack &amp; Case-Pack Inventory Sync for Shopify (1, 2, 6 &amp; 12-Packs)</h1>
+      <p>
+        Selling singles alongside 2-packs, 6-packs, or wholesale 12-packs shouldn't require splitting your warehouse stock into separate
+        buckets or risking oversells during a flash sale. <strong>LoomBridge</strong> maps every pack size and variety bundle to one
+        shared unit pool inside Shopify Admin using atomic real-time sync.
+      </p>
+      <a class="btn" href="https://apps.shopify.com/loombridge">Install LoomBridge Free (Up to 15 Recipes)</a>
+
+      <h2>Example: Single Unit + Multi-Pack Pool (24 Units On Hand)</h2>
+      <table>
+        <thead>
+          <tr><th>Shopify Variant</th><th>Units Deducted per Sale</th><th>Auto-Calculated Available</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Single Can / Bottle / Bar</td><td><code>1</code> unit from shared pool</td><td><code>24</code></td></tr>
+          <tr><td>2-Pack</td><td><code>2</code> units from shared pool</td><td><code>12</code></td></tr>
+          <tr><td>6-Pack</td><td><code>6</code> units from shared pool</td><td><code>4</code></td></tr>
+          <tr><td>Case of 12</td><td><code>12</code> units from shared pool</td><td><code>2</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Why Brands Replace Manual Splits with LoomBridge</h2>
+      <ul>
+        <li><strong>Race-Free Atomic Sync:</strong> Shopify's <code>inventorySetQuantities</code> compare-and-swap (CAS) writes with echo suppression prevent concurrent-order overwrites and webhook loops.</li>
+        <li><strong>Online Store + Shopify POS:</strong> Retail and wholesale POS orders deduct the exact unit multiplier and update every online pack variant instantly.</li>
+        <li><strong>Dry-Run Preview &amp; Immutable Audit Log:</strong> Preview every pack recalculation before turning on live sync, and inspect the exact cause of every quantity change.</li>
+        <li><strong>Cancel Auto-Restock:</strong> Cancelled orders restore the underlying unit pool and recalculate every sibling pack automatically.</li>
+      </ul>
+
+      <img src="screenshots/overview.png" alt="LoomBridge Multi-Pack & Shared-SKU Guardrails inside Shopify Admin" loading="lazy" />
+
+      <h2>Pricing</h2>
+      <p>
+        Free forever for up to <strong>15 BOM recipes or shared-SKU variants</strong>. Upgrade only as your catalog grows
+        (Starter <strong>$29 USD/mo</strong>, Growth <strong>$79 USD/mo</strong>, Scale <strong>$149 USD/mo</strong>).
+      </p>
+      <a class="btn" href="https://apps.shopify.com/loombridge">Install on Shopify App Store</a>
+    </article>
+  </main>
+  <footer>
+    <div class="container">
+      <a href="/">Home</a>
+      <a href="shared-blank-inventory-shopify.html">Shared Blanks</a>
+      <a href="shopify-pos-bundle-sync.html">POS Bundles</a>
+      <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+      <a href="jewelry-raw-materials-bom-shopify.html">Jewelry BOM</a>
+      <a href="candle-wax-raw-materials-shopify.html">Candle Studios</a>
+      <a href="coffee-roaster-inventory-shopify.html">Coffee Roasters</a>
+      <a href="soap-cosmetics-raw-materials-shopify.html">Soap &amp; Cosmetics</a>
+      <a href="perfume-decant-inventory-shopify.html">Perfume Decants</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <p style="margin-top:10px;">© 2026 LoomBridge · Queensland, Australia · <a href="mailto:support@getloombridge.com">support@getloombridge.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
