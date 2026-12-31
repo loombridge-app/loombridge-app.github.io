@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Soap &amp; Skincare Batch Cost, Ingredient &amp; Margin Calculator — LoomBridge</title>
+  <meta name="description" content="Free handmade soap and skincare batch calculator: scale base oils, shea butter, essential oils (g/ml or oz), lye/additives, and sleeves to get exact COGS, gross margin %, and Shopify BOM recipes." />
+  <link rel="canonical" href="https://getloombridge.com/soap-batch-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Soap &amp; Skincare Batch Cost, Ingredient &amp; Margin Calculator — LoomBridge" />
+  <meta property="og:description" content="Scale cold-process soap and skincare recipes across any batch size, calculate exact COGS and profit margin %, and copy Shopify BOM recipe lines." />
+  <meta property="og:url" content="https://getloombridge.com/soap-batch-calculator.html" />
+  <meta property="og:image" content="https://getloombridge.com/screenshots/overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LoomBridge Free Soap & Skincare Batch Cost, Ingredient & Margin Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://getloombridge.com/soap-batch-calculator.html",
+    "description": "Free calculator for handmade soap and skincare makers to scale base oil, butter, and essential oil quantities in metric or imperial units, compute COGS and gross margin %, and copy Shopify BOM recipe lines.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "LoomBridge",
+      "url": "https://getloombridge.com/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#f6f6f7; --surface:#fff; --text:#1f2933; --muted:#52606d;
+      --accent:#008060; --accent-dark:#006e52; --border:#e1e3e5;
+      --badge-bg:#eef7f4; --badge-border:#b7e1d4;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { max-width:980px; margin:0 auto; padding:0 20px; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 0; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-weight:700; font-size:1.15rem; color:var(--text); text-decoration:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:0.94rem; }
+    .hero { padding:36px 0 12px; }
+    h1 { margin:0 0 10px; font-size:2rem; line-height:1.25; }
+    h2 { margin:0 0 12px; font-size:1.2rem; }
+    p { color:var(--muted); margin:0 0 14px; }
+    .grid { display:grid; grid-template-columns:1.12fr 0.88fr; gap:20px; margin:18px 0; }
+    @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; }
+    .toggle-row { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 16px; }
+    .seg-btn {
+      padding:8px 14px; border-radius:8px; border:1px solid var(--border);
+      background:#fff; color:var(--text); font-weight:600; font-size:0.88rem; cursor:pointer;
+    }
+    .seg-btn.active { background:var(--badge-bg); border-color:var(--accent); color:var(--accent-dark); }
+    .field { margin-bottom:14px; }
+    .field label { display:block; font-size:0.88rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+    .field input[type="number"] {
+      width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:7px;
+      font-size:0.95rem; font-family:inherit; color:var(--text); background:#fff;
+    }
+    .field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:520px) { .field-row { grid-template-columns:1fr; } }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+    .stat { background:#f9fafb; border:1px solid var(--border); border-radius:9px; padding:12px 14px; }
+    .stat-label { font-size:0.8rem; color:var(--muted); margin-bottom:2px; }
+    .stat-val { font-size:1.3rem; font-weight:700; color:var(--text); }
+    .stat-sub { font-size:0.8rem; color:var(--muted); }
+    .bom-box {
+      background:#f9fafb; border:1px dashed var(--accent); border-radius:8px;
+      padding:12px 14px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+      font-size:0.88rem; color:var(--text); margin:10px 0 12px; word-break:break-word;
+    }
+    .btn {
+      display:inline-block; padding:11px 20px; border-radius:8px; font-weight:600;
+      text-decoration:none; background:var(--accent); color:#fff; border:none; cursor:pointer; font-size:0.94rem;
+    }
+    .btn:hover { background:var(--accent-dark); }
+    .btn-sm { padding:7px 13px; font-size:0.85rem; border-radius:7px; border:1px solid var(--border); background:#fff; color:var(--text); font-weight:600; cursor:pointer; }
+    .btn-sm:hover { border-color:var(--accent); color:var(--accent); }
+    .cta-box {
+      background:var(--badge-bg); border:1px solid var(--badge-border); border-radius:12px;
+      padding:24px; margin:24px 0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;
+    }
+    .cta-box h2 { margin:0 0 6px; color:var(--text); }
+    .cta-box p { margin:0; color:var(--muted); max-width:600px; }
+    footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 0; text-align:center; font-size:0.88rem; color:var(--muted); margin-top:40px; }
+    footer a { color:var(--muted); margin:0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">LoomBridge</a>
+      <nav class="nav-links">
+        <a href="bom-calculator.html">BOM Calculator</a>
+        <a href="soap-cosmetics-raw-materials-shopify.html">Soap &amp; Cosmetics</a>
+        <a href="candle-batch-calculator.html">Candle Calculator</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="https://apps.shopify.com/loombridge" style="color:var(--accent); font-weight:600;">Install App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Free Soap &amp; Skincare Batch Cost, Ingredient &amp; Margin Calculator</h1>
+      <p>
+        Scale cold-process soap or whipped skincare batches in seconds — calculate total base oils, shea butter,
+        essential oils, per-bar and batch COGS, gross margin %, and a copyable Shopify BOM recipe line.
+      </p>
+      <div class="toggle-row">
+        <button type="button" class="seg-btn active" id="unitMetric">Metric (g / ml)</button>
+        <button type="button" class="seg-btn" id="unitImperial">Imperial (oz)</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Batch &amp; Recipe Inputs</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="batchCount">Bars / Units in Batch</label>
+            <input type="number" id="batchCount" min="1" step="1" value="24" />
+          </div>
+          <div class="field">
+            <label for="retailPrice">Retail Price ($ / bar)</label>
+            <input type="number" id="retailPrice" min="0" step="0.01" value="9.50" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="baseOilPer" id="baseOilPerLabel">Base Oil Blend per Bar (g)</label>
+            <input type="number" id="baseOilPer" min="0" step="any" value="65" />
+          </div>
+          <div class="field">
+            <label for="butterPer" id="butterPerLabel">Shea / Cocoa Butter per Bar (g)</label>
+            <input type="number" id="butterPer" min="0" step="any" value="20" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="eoPer" id="eoPerLabel">Essential / Fragrance Oil per Bar (ml)</label>
+            <input type="number" id="eoPer" min="0" step="any" value="4" />
+          </div>
+          <div class="field">
+            <label for="sleeveCost">Sleeve / Label / Box ($ / bar)</label>
+            <input type="number" id="sleeveCost" min="0" step="0.01" value="0.55" />
+          </div>
+        </div>
+
+        <h2 style="margin-top:18px;">Ingredient Costs (USD)</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="baseOilRate" id="baseOilRateLabel">Base Oil Cost ($ / kg)</label>
+            <input type="number" id="baseOilRate" min="0" step="0.01" value="9.00" />
+          </div>
+          <div class="field">
+            <label for="butterRate" id="butterRateLabel">Shea / Cocoa Butter Cost ($ / kg)</label>
+            <input type="number" id="butterRate" min="0" step="0.01" value="18.00" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="eoRate" id="eoRateLabel">Essential Oil Cost ($ / 100ml)</label>
+            <input type="number" id="eoRate" min="0" step="0.01" value="14.00" />
+          </div>
+          <div class="field">
+            <label for="lyeBatch">Lye / Clay / Additives ($ / batch)</label>
+            <input type="number" id="lyeBatch" min="0" step="0.01" value="4.50" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Batch Results</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-label">Total Base Oil</div>
+            <div class="stat-val" id="outBaseOil">—</div>
+            <div class="stat-sub" id="outBaseOilUnit">— / bar</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Shea / Butter</div>
+            <div class="stat-val" id="outButter">—</div>
+            <div class="stat-sub" id="outButterUnit">— / bar</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Essential Oil</div>
+            <div class="stat-val" id="outEo">—</div>
+            <div class="stat-sub" id="outEoUnit">— / bar</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">COGS per Bar</div>
+            <div class="stat-val" id="outUnitCogs">—</div>
+            <div class="stat-sub" id="outBatchCogs">— full batch</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Gross Margin</div>
+            <div class="stat-val" id="outMargin">—</div>
+            <div class="stat-sub" id="outProfit">— profit / bar</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Full-Batch Profit</div>
+            <div class="stat-val" id="outBatchProfit">—</div>
+            <div class="stat-sub" id="outBatchRev">— revenue</div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:8px;">Shopify BOM Recipe Line</h2>
+        <p style="font-size:0.88rem; margin-bottom:6px;">Paste into LoomBridge to track exact shared oil, butter, and packaging pools:</p>
+        <div class="bom-box" id="bomOutput">—</div>
+        <button type="button" class="btn-sm" id="copyBomBtn">Copy Recipe</button>
+        <span id="copyStatus" style="font-size:0.84rem; color:var(--accent-dark); margin-left:8px;"></span>
+      </section>
+    </div>
+
+    <section class="cta-box">
+      <div>
+        <h2>Sell handmade soap or skincare on Shopify?</h2>
+        <p>
+          LoomBridge automatically deducts shared oils, butters, essential oils, jars, and gift boxes on every
+          Online Store &amp; market Shopify POS order using atomic <code>inventorySetQuantities</code> CAS writes.
+          <strong>Free forever up to 15 recipes.</strong>
+        </p>
+      </div>
+      <a class="btn" href="https://apps.shopify.com/loombridge">Install LoomBridge Free</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="/">Home</a>
+      <a href="bom-calculator.html">BOM Calculator</a>
+      <a href="candle-batch-calculator.html">Candle Calculator</a>
+      <a href="perfume-decant-calculator.html">Decant Calculator</a>
+      <a href="coffee-roast-calculator.html">Coffee Calculator</a>
+      <a href="soap-batch-calculator.html">Soap Calculator</a>
+      <a href="soap-cosmetics-raw-materials-shopify.html">Soap &amp; Cosmetics</a>
+      <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+      <a href="candle-wax-raw-materials-shopify.html">Candle Studios</a>
+      <a href="coffee-roaster-inventory-shopify.html">Coffee Roasters</a>
+      <a href="perfume-decant-inventory-shopify.html">Perfume Decants</a>
+      <a href="jewelry-raw-materials-bom-shopify.html">Jewelry BOM</a>
+      <a href="shared-blank-inventory-shopify.html">Shared Blanks</a>
+      <a href="multi-pack-bundle-inventory-shopify.html">Multi-Packs</a>
+      <a href="shopify-pos-bundle-sync.html">POS Bundles</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <p style="margin-top:10px;">© 2026 LoomBridge · Queensland, Australia · <a href="mailto:support@getloombridge.com">support@getloombridge.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var G_PER_OZ = 28.3495;
+      var ML_PER_FLOZ = 29.5735;
+      var unit = "metric";
+
+      function el(id) { return document.getElementById(id); }
+      function fmt(n, d) { return Number(n).toFixed(d); }
+      function money(n) { return "$" + Number(n).toFixed(2); }
+
+      function setUnit(next) {
+        if (next === unit) return;
+        var bOil = Number(el("baseOilPer").value) || 0;
+        var butter = Number(el("butterPer").value) || 0;
+        var eo = Number(el("eoPer").value) || 0;
+        var bRate = Number(el("baseOilRate").value) || 0;
+        var btRate = Number(el("butterRate").value) || 0;
+        var eoRate = Number(el("eoRate").value) || 0;
+
+        if (next === "imperial") {
+          el("baseOilPer").value = (bOil / G_PER_OZ).toFixed(2);
+          el("butterPer").value = (butter / G_PER_OZ).toFixed(2);
+          el("eoPer").value = (eo / ML_PER_FLOZ).toFixed(2);
+          el("baseOilRate").value = (bRate * 0.453592).toFixed(2);
+          el("butterRate").value = (btRate * 0.453592).toFixed(2);
+          el("eoRate").value = (eoRate * (ML_PER_FLOZ / 100)).toFixed(2);
+          el("baseOilPerLabel").textContent = "Base Oil Blend per Bar (oz)";
+          el("butterPerLabel").textContent = "Shea / Cocoa Butter per Bar (oz)";
+          el("eoPerLabel").textContent = "Essential / Fragrance Oil per Bar (fl oz)";
+          el("baseOilRateLabel").textContent = "Base Oil Cost ($ / lb)";
+          el("butterRateLabel").textContent = "Shea / Cocoa Butter Cost ($ / lb)";
+          el("eoRateLabel").textContent = "Essential Oil Cost ($ / fl oz)";
+        } else {
+          el("baseOilPer").value = (bOil * G_PER_OZ).toFixed(1);
+          el("butterPer").value = (butter * G_PER_OZ).toFixed(1);
+          el("eoPer").value = (eo * ML_PER_FLOZ).toFixed(1);
+          el("baseOilRate").value = (bRate / 0.453592).toFixed(2);
+          el("butterRate").value = (btRate / 0.453592).toFixed(2);
+          el("eoRate").value = (eoRate / (ML_PER_FLOZ / 100)).toFixed(2);
+          el("baseOilPerLabel").textContent = "Base Oil Blend per Bar (g)";
+          el("butterPerLabel").textContent = "Shea / Cocoa Butter per Bar (g)";
+          el("eoPerLabel").textContent = "Essential / Fragrance Oil per Bar (ml)";
+          el("baseOilRateLabel").textContent = "Base Oil Cost ($ / kg)";
+          el("butterRateLabel").textContent = "Shea / Cocoa Butter Cost ($ / kg)";
+          el("eoRateLabel").textContent = "Essential Oil Cost ($ / 100ml)";
+        }
+        unit = next;
+        el("unitMetric").classList.toggle("active", unit === "metric");
+        el("unitImperial").classList.toggle("active", unit === "imperial");
+        calc();
+      }
+
+      function calc() {
+        var count = Math.max(1, Math.floor(Number(el("batchCount").value) || 1));
+        var retail = Math.max(0, Number(el("retailPrice").value) || 0);
+        var bPer = Math.max(0, Number(el("baseOilPer").value) || 0);
+        var btPer = Math.max(0, Number(el("butterPer").value) || 0);
+        var eoPer = Math.max(0, Number(el("eoPer").value) || 0);
+        var sleeve = Math.max(0, Number(el("sleeveCost").value) || 0);
+        var bRate = Math.max(0, Number(el("baseOilRate").value) || 0);
+        var btRate = Math.max(0, Number(el("butterRate").value) || 0);
+        var eoRate = Math.max(0, Number(el("eoRate").value) || 0);
+        var lyeBatch = Math.max(0, Number(el("lyeBatch").value) || 0);
+
+        var totB = bPer * count;
+        var totBt = btPer * count;
+        var totEo = eoPer * count;
+
+        var su = unit === "metric" ? "g" : "oz";
+        var vu = unit === "metric" ? "ml" : "fl oz";
+        var bigU = unit === "metric" ? "kg" : "lb";
+        var bigDiv = unit === "metric" ? 1000 : 16;
+
+        el("outBaseOil").textContent = totB >= bigDiv ? fmt(totB / bigDiv, 2) + " " + bigU : fmt(totB, 1) + " " + su;
+        el("outBaseOilUnit").textContent = fmt(bPer, 1) + " " + su + " / bar";
+        el("outButter").textContent = totBt >= bigDiv ? fmt(totBt / bigDiv, 2) + " " + bigU : fmt(totBt, 1) + " " + su;
+        el("outButterUnit").textContent = fmt(btPer, 1) + " " + su + " / bar";
+        el("outEo").textContent = unit === "metric" && totEo >= 1000 ? fmt(totEo / 1000, 2) + " L" : fmt(totEo, 1) + " " + vu;
+        el("outEoUnit").textContent = fmt(eoPer, 1) + " " + vu + " / bar";
+
+        var bCostUnit = unit === "metric" ? (bPer / 1000) * bRate : (bPer / 16) * bRate;
+        var btCostUnit = unit === "metric" ? (btPer / 1000) * btRate : (btPer / 16) * btRate;
+        var eoCostUnit = unit === "metric" ? (eoPer / 100) * eoRate : eoPer * eoRate;
+        var lyeUnit = lyeBatch / count;
+
+        var unitCogs = bCostUnit + btCostUnit + eoCostUnit + lyeUnit + sleeve;
+        var batchCogs = unitCogs * count;
+        var profit = retail - unitCogs;
+        var margin = retail > 0 ? (profit / retail) * 100 : 0;
+        var batchRev = retail * count;
+        var batchProfit = batchRev - batchCogs;
+
+        el("outUnitCogs").textContent = money(unitCogs);
+        el("outBatchCogs").textContent = money(batchCogs) + " full batch";
+        el("outMargin").textContent = fmt(margin, 1) + "%";
+        el("outProfit").textContent = money(profit) + " profit / bar";
+        el("outBatchProfit").textContent = money(batchProfit);
+        el("outBatchRev").textContent = money(batchRev) + " revenue";
+
+        var bG = unit === "metric" ? bPer : bPer * G_PER_OZ;
+        var btG = unit === "metric" ? btPer : btPer * G_PER_OZ;
+        var eoMl = unit === "metric" ? eoPer : eoPer * ML_PER_FLOZ;
+        el("bomOutput").textContent =
+          fmt(bG, 1) + " g Base Oil Blend + " + fmt(btG, 1) + " g Shea Butter + " + fmt(eoMl, 1) + " ml Essential Oil + 1 Sleeve/Label";
+      }
+
+      el("unitMetric").addEventListener("click", function () { setUnit("metric"); });
+      el("unitImperial").addEventListener("click", function () { setUnit("imperial"); });
+      ["batchCount", "retailPrice", "baseOilPer", "butterPer", "eoPer", "sleeveCost", "baseOilRate", "butterRate", "eoRate", "lyeBatch"].forEach(function (id) {
+        el(id).addEventListener("input", calc);
+      });
+      el("copyBomBtn").addEventListener("click", function () {
+        var text = el("bomOutput").textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            el("copyStatus").textContent = "Copied!";
+            setTimeout(function () { el("copyStatus").textContent = ""; }, 2000);
+          });
+        }
+      });
+
+      calc();
+    })();
+  </script>
+</body>
+</html>
