@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Coffee Roast Shrinkage, Bag Yield &amp; Margin Calculator — LoomBridge</title>
+  <meta name="description" content="Free coffee roasting calculator for green-to-roasted weight loss %, true roasted cost per kg/lb, 250g/500g/1kg bag yields, gross margins, and copyable Shopify BOM recipes." />
+  <link rel="canonical" href="https://getloombridge.com/coffee-roast-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Coffee Roast Shrinkage, Bag Yield &amp; Margin Calculator — LoomBridge" />
+  <meta property="og:description" content="Calculate roast shrinkage %, true roasted bean cost, max 250g/500g/1kg bags per batch, profit margins, and Shopify BOM recipe lines." />
+  <meta property="og:url" content="https://getloombridge.com/coffee-roast-calculator.html" />
+  <meta property="og:image" content="https://getloombridge.com/screenshots/overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LoomBridge Free Coffee Roast Shrinkage, Bag Yield & Margin Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://getloombridge.com/coffee-roast-calculator.html",
+    "description": "Free calculator for specialty coffee roasters to compute roasted yield after shrinkage %, true roasted cost per kg or lb, max 250g/500g/1kg bags, COGS, gross margin %, and copyable Shopify BOM recipes.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "LoomBridge",
+      "url": "https://getloombridge.com/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#f6f6f7; --surface:#fff; --text:#1f2933; --muted:#52606d;
+      --accent:#008060; --accent-dark:#006e52; --border:#e1e3e5;
+      --badge-bg:#eef7f4; --badge-border:#b7e1d4;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { max-width:1020px; margin:0 auto; padding:0 20px; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 0; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-weight:700; font-size:1.15rem; color:var(--text); text-decoration:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:0.94rem; }
+    .hero { padding:36px 0 12px; }
+    h1 { margin:0 0 10px; font-size:2rem; line-height:1.25; }
+    h2 { margin:0 0 12px; font-size:1.2rem; }
+    p { color:var(--muted); margin:0 0 14px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; margin:18px 0; }
+    .toggle-row { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 4px; }
+    .seg-btn {
+      padding:8px 14px; border-radius:8px; border:1px solid var(--border);
+      background:#fff; color:var(--text); font-weight:600; font-size:0.88rem; cursor:pointer;
+    }
+    .seg-btn.active { background:var(--badge-bg); border-color:var(--accent); color:var(--accent-dark); }
+    .field-row { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin-bottom:12px; }
+    @media (max-width:640px) { .field-row { grid-template-columns:1fr; } }
+    .field label { display:block; font-size:0.88rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+    .field input[type="number"] {
+      width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:7px;
+      font-size:0.95rem; font-family:inherit; color:var(--text); background:#fff;
+    }
+    input[type="range"] { width:100%; accent-color:var(--accent); margin-top:4px; }
+    .stat-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:16px; }
+    @media (max-width:680px) { .stat-grid { grid-template-columns:1fr; } }
+    .stat { background:#f9fafb; border:1px solid var(--border); border-radius:9px; padding:12px 14px; }
+    .stat-label { font-size:0.8rem; color:var(--muted); margin-bottom:2px; }
+    .stat-val { font-size:1.35rem; font-weight:700; color:var(--text); }
+    .stat-sub { font-size:0.8rem; color:var(--muted); }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; margin:10px 0 8px; }
+    th, td { border:1px solid var(--border); padding:9px 10px; text-align:left; font-size:0.9rem; vertical-align:middle; }
+    th { background:#f9fafb; color:var(--text); font-weight:600; }
+    td input[type="number"] {
+      width:100%; min-width:74px; padding:6px 8px; border:1px solid var(--border); border-radius:6px;
+      font-size:0.9rem; font-family:inherit; color:var(--text);
+    }
+    .pill {
+      display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.82rem; font-weight:600;
+      background:var(--badge-bg); border:1px solid var(--badge-border); color:var(--accent-dark);
+    }
+    .bom-box {
+      background:#f9fafb; border:1px dashed var(--accent); border-radius:8px;
+      padding:12px 14px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+      font-size:0.86rem; color:var(--text); margin:10px 0 12px; white-space:pre-wrap;
+    }
+    .btn {
+      display:inline-block; padding:11px 20px; border-radius:8px; font-weight:600;
+      text-decoration:none; background:var(--accent); color:#fff; border:none; cursor:pointer; font-size:0.94rem;
+    }
+    .btn:hover { background:var(--accent-dark); }
+    .btn-sm { padding:7px 13px; font-size:0.85rem; border-radius:7px; border:1px solid var(--border); background:#fff; color:var(--text); font-weight:600; cursor:pointer; }
+    .btn-sm:hover { border-color:var(--accent); color:var(--accent); }
+    .cta-box {
+      background:var(--badge-bg); border:1px solid var(--badge-border); border-radius:12px;
+      padding:24px; margin:24px 0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;
+    }
+    .cta-box h2 { margin:0 0 6px; color:var(--text); }
+    .cta-box p { margin:0; color:var(--muted); max-width:600px; }
+    footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 0; text-align:center; font-size:0.88rem; color:var(--muted); margin-top:40px; }
+    footer a { color:var(--muted); margin:0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">LoomBridge</a>
+      <nav class="nav-links">
+        <a href="bom-calculator.html">BOM Calculator</a>
+        <a href="coffee-roaster-inventory-shopify.html">Coffee Roasters</a>
+        <a href="candle-batch-calculator.html">Candle Calculator</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="https://apps.shopify.com/loombridge" style="color:var(--accent); font-weight:600;">Install App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Free Coffee Roast Shrinkage, Bag Yield &amp; Margin Calculator</h1>
+      <p>
+        Convert green coffee batch weight into roasted yield after moisture loss, calculate true roasted cost per <code>kg</code> or <code>lb</code>,
+        and compare full-batch profit across <code>250g</code>, <code>500g</code>, and <code>1kg</code> bags.
+      </p>
+      <div class="toggle-row">
+        <button type="button" class="seg-btn active" id="unitMetric">Metric (kg / g)</button>
+        <button type="button" class="seg-btn" id="unitImperial">Imperial (lb / oz)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Green Batch &amp; Roast Loss Inputs</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="greenWeight" id="greenWeightLabel">Green Bean Batch Weight (kg)</label>
+          <input type="number" id="greenWeight" min="0.1" step="any" value="15" />
+        </div>
+        <div class="field">
+          <label for="greenCost" id="greenCostLabel">Green Bean Cost ($ / kg)</label>
+          <input type="number" id="greenCost" min="0" step="0.01" value="11.50" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="shrinkPct">Roast Weight Loss / Shrinkage: <span id="shrinkText">15%</span></label>
+          <input type="range" id="shrinkRange" min="10" max="22" step="0.5" value="15" />
+          <input type="number" id="shrinkPct" min="0" max="40" step="0.1" value="15" style="margin-top:6px;" />
+        </div>
+        <div class="field">
+          <label for="roastOverhead">Roasting / Gas / Labor Cost ($ per batch)</label>
+          <input type="number" id="roastOverhead" min="0" step="0.01" value="25.00" />
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-label">Roasted Yield Weight</div>
+          <div class="stat-val" id="outYield">—</div>
+          <div class="stat-sub" id="outLost">— lost in roast</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">True Roasted Cost</div>
+          <div class="stat-val" id="outRoastedCost">—</div>
+          <div class="stat-sub" id="outRawCost">— green + overhead</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total Batch Cost</div>
+          <div class="stat-val" id="outBatchCost">—</div>
+          <div class="stat-sub">beans + roasting overhead</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Bag Sizes — Yield, COGS &amp; Full-Batch Profit</h2>
+      <p style="font-size:0.9rem;">Compare retail margins across bag sizes (valve bag + label cost editable per row).</p>
+      <div class="table-wrap">
+        <table id="tiersTable">
+          <thead>
+            <tr>
+              <th style="width:110px;">Bag Size (g)</th>
+              <th style="width:130px;">Bag + Label ($)</th>
+              <th style="width:130px;">Retail Price ($)</th>
+              <th style="width:110px;">Max Bags</th>
+              <th style="width:110px;">Unit COGS</th>
+              <th style="width:115px;">Profit / Bag</th>
+              <th style="width:96px;">Margin %</th>
+              <th>Full-Batch Profit</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Copyable Shopify BOM Recipe Lines</h2>
+      <p style="font-size:0.9rem; margin-bottom:6px;">Paste into LoomBridge so whole-bean, espresso, and filter variants share one live roasted-lot pool:</p>
+      <div class="bom-box" id="bomOutput">—</div>
+      <button type="button" class="btn-sm" id="copyBomBtn">Copy Recipes</button>
+      <span id="copyStatus" style="font-size:0.84rem; color:var(--accent-dark); margin-left:8px;"></span>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h2>Sync 250g, 500g &amp; 1kg coffee variants from one roasted lot</h2>
+        <p>
+          LoomBridge deducts exact coffee grams and valve bags across Shopify Online Store and cafe POS orders
+          using atomic <code>inventorySetQuantities</code> CAS writes. <strong>Free forever up to 15 recipes.</strong>
+        </p>
+      </div>
+      <a class="btn" href="https://apps.shopify.com/loombridge">Install LoomBridge Free</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="/">Home</a>
+      <a href="bom-calculator.html">BOM Calculator</a>
+      <a href="candle-batch-calculator.html">Candle Calculator</a>
+      <a href="perfume-decant-calculator.html">Decant Calculator</a>
+      <a href="coffee-roast-calculator.html">Coffee Calculator</a>
+      <a href="coffee-roaster-inventory-shopify.html">Coffee Roasters</a>
+      <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+      <a href="candle-wax-raw-materials-shopify.html">Candle Studios</a>
+      <a href="soap-cosmetics-raw-materials-shopify.html">Soap &amp; Cosmetics</a>
+      <a href="perfume-decant-inventory-shopify.html">Perfume Decants</a>
+      <a href="jewelry-raw-materials-bom-shopify.html">Jewelry BOM</a>
+      <a href="shared-blank-inventory-shopify.html">Shared Blanks</a>
+      <a href="multi-pack-bundle-inventory-shopify.html">Multi-Packs</a>
+      <a href="shopify-pos-bundle-sync.html">POS Bundles</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <p style="margin-top:10px;">© 2026 LoomBridge · Queensland, Australia · <a href="mailto:support@getloombridge.com">support@getloombridge.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var KG_PER_LB = 0.45359237;
+      var unit = "metric";
+      var tiers = [
+        { grams: 250, bag: 0.75, price: 16.50 },
+        { grams: 500, bag: 1.05, price: 29.00 },
+        { grams: 1000, bag: 1.45, price: 52.00 }
+      ];
+
+      function el(id) { return document.getElementById(id); }
+      function money(n) { return "$" + Number(n).toFixed(2); }
+
+      function renderInputs() {
+        var tbody = document.querySelector("#tiersTable tbody");
+        tbody.innerHTML = "";
+        tiers.forEach(function (t, i) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td><input type="number" min="1" step="1" value="' + t.grams + '" data-i="' + i + '" data-f="grams" aria-label="Bag size in grams" /></td>' +
+            '<td><input type="number" min="0" step="0.01" value="' + t.bag.toFixed(2) + '" data-i="' + i + '" data-f="bag" aria-label="Bag and label cost" /></td>' +
+            '<td><input type="number" min="0" step="0.01" value="' + t.price.toFixed(2) + '" data-i="' + i + '" data-f="price" aria-label="Retail price" /></td>' +
+            '<td id="yield-' + i + '">—</td>' +
+            '<td id="cogs-' + i + '">—</td>' +
+            '<td id="prof-' + i + '">—</td>' +
+            '<td id="marg-' + i + '">—</td>' +
+            '<td id="tot-' + i + '">—</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      function setUnit(next) {
+        if (next === unit) return;
+        var w = Number(el("greenWeight").value) || 0;
+        var c = Number(el("greenCost").value) || 0;
+        if (next === "imperial") {
+          el("greenWeight").value = (w / KG_PER_LB).toFixed(2);
+          el("greenCost").value = (c * KG_PER_LB).toFixed(2);
+          el("greenWeightLabel").textContent = "Green Bean Batch Weight (lb)";
+          el("greenCostLabel").textContent = "Green Bean Cost ($ / lb)";
+        } else {
+          el("greenWeight").value = (w * KG_PER_LB).toFixed(2);
+          el("greenCost").value = (c / KG_PER_LB).toFixed(2);
+          el("greenWeightLabel").textContent = "Green Bean Batch Weight (kg)";
+          el("greenCostLabel").textContent = "Green Bean Cost ($ / kg)";
+        }
+        unit = next;
+        el("unitMetric").classList.toggle("active", unit === "metric");
+        el("unitImperial").classList.toggle("active", unit === "imperial");
+        calc();
+      }
+
+      function calc() {
+        var greenInput = Math.max(0.1, Number(el("greenWeight").value) || 0.1);
+        var greenRate = Math.max(0, Number(el("greenCost").value) || 0);
+        var shrinkPct = Math.min(40, Math.max(0, Number(el("shrinkPct").value) || 0));
+        var overhead = Math.max(0, Number(el("roastOverhead").value) || 0);
+        el("shrinkText").textContent = shrinkPct.toFixed(1).replace(/\.0$/, "") + "%";
+
+        var greenKg = unit === "metric" ? greenInput : greenInput * KG_PER_LB;
+        var roastedKg = greenKg * (1 - shrinkPct / 100);
+        var lostKg = greenKg - roastedKg;
+        var batchCost = greenInput * greenRate + overhead;
+        var costPerRoastedKg = roastedKg > 0 ? batchCost / roastedKg : 0;
+        var costPerRoastedG = costPerRoastedKg / 1000;
+
+        var uLabel = unit === "metric" ? "kg" : "lb";
+        var dispYield = unit === "metric" ? roastedKg : roastedKg / KG_PER_LB;
+        var dispLost = unit === "metric" ? lostKg : lostKg / KG_PER_LB;
+        var dispRoastedCost = unit === "metric" ? costPerRoastedKg : costPerRoastedKg * KG_PER_LB;
+
+        el("outYield").textContent = dispYield.toFixed(2) + " " + uLabel;
+        el("outLost").textContent = dispLost.toFixed(2) + " " + uLabel + " lost in roast";
+        el("outRoastedCost").textContent = money(dispRoastedCost) + " / " + uLabel;
+        el("outRawCost").textContent = money(greenInput * greenRate) + " green + " + money(overhead) + " overhead";
+        el("outBatchCost").textContent = money(batchCost);
+
+        var roastedGrams = roastedKg * 1000;
+        var lines = [];
+        tiers.forEach(function (t, i) {
+          var g = Math.max(1, Number(t.grams) || 1);
+          var maxBags = Math.floor((roastedGrams + 1e-9) / g);
+          var cogs = g * costPerRoastedG + t.bag;
+          var profit = t.price - cogs;
+          var margin = t.price > 0 ? (profit / t.price) * 100 : 0;
+          var totalProfit = profit * maxBags;
+
+          el("yield-" + i).innerHTML = "<strong>" + maxBags + "</strong>";
+          el("cogs-" + i).textContent = money(cogs);
+          el("prof-" + i).textContent = money(profit);
+          el("marg-" + i).innerHTML = '<span class="pill">' + margin.toFixed(1) + "%</span>";
+          el("tot-" + i).innerHTML = "<strong>" + money(totalProfit) + "</strong>";
+
+          lines.push(g + "g Bag (All Grinds): " + g + " g Roasted Lot + 1x " + g + "g Valve Bag + 1 Label");
+        });
+        el("bomOutput").textContent = lines.join("\n");
+      }
+
+      el("unitMetric").addEventListener("click", function () { setUnit("metric"); });
+      el("unitImperial").addEventListener("click", function () { setUnit("imperial"); });
+      el("shrinkRange").addEventListener("input", function () {
+        el("shrinkPct").value = el("shrinkRange").value;
+        calc();
+      });
+      el("shrinkPct").addEventListener("input", function () {
+        el("shrinkRange").value = Math.min(22, Math.max(10, Number(el("shrinkPct").value) || 15));
+        calc();
+      });
+      ["greenWeight", "greenCost", "roastOverhead"].forEach(function (id) {
+        el(id).addEventListener("input", calc);
+      });
+      document.querySelector("#tiersTable tbody").addEventListener("input", function (e) {
+        var i = e.target.getAttribute("data-i");
+        var f = e.target.getAttribute("data-f");
+        if (i === null || !f) return;
+        tiers[Number(i)][f] = Math.max(0, Number(e.target.value) || 0);
+        calc();
+      });
+      el("copyBomBtn").addEventListener("click", function () {
+        var text = el("bomOutput").textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            el("copyStatus").textContent = "Copied!";
+            setTimeout(function () { el("copyStatus").textContent = ""; }, 2000);
+          });
+        }
+      });
+
+      renderInputs();
+      calc();
+    })();
+  </script>
+</body>
+</html>
