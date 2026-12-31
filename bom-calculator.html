@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Shopify BOM &amp; Shared-SKU Inventory Calculator — LoomBridge</title>
+  <meta name="description" content="Free interactive Bill of Materials (BOM) and shared-SKU bottleneck calculator for Shopify makers, roasters, candle studios, perfume decanters, and multi-pack sellers. Exact decimal math in pcs, g, ml, and m." />
+  <link rel="canonical" href="https://getloombridge.com/bom-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Shopify BOM &amp; Shared-SKU Inventory Calculator — LoomBridge" />
+  <meta property="og:description" content="Calculate max sellable Shopify variants from shared raw materials (pcs, g, ml, m), spot the exact bottleneck component, and simulate live sales." />
+  <meta property="og:url" content="https://getloombridge.com/bom-calculator.html" />
+  <meta property="og:image" content="https://getloombridge.com/screenshots/overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LoomBridge Free Shopify BOM & Shared-SKU Inventory Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://getloombridge.com/bom-calculator.html",
+    "description": "Free interactive calculator to compute maximum sellable Shopify variants from shared raw-material pools (pcs, g, ml, m), identify bottlenecks, and simulate real-time sales deductions.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "LoomBridge",
+      "url": "https://getloombridge.com/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#f6f6f7; --surface:#fff; --text:#1f2933; --muted:#52606d;
+      --accent:#008060; --accent-dark:#006e52; --border:#e1e3e5;
+      --badge-bg:#eef7f4; --badge-border:#b7e1d4; --warn-bg:#fff8e6; --warn-border:#f2d179; --warn-text:#7a5400;
+      --danger-bg:#fef2f2; --danger-border:#f5c2c2; --danger-text:#991b1b;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { max-width:1040px; margin:0 auto; padding:0 20px; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 0; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-weight:700; font-size:1.15rem; color:var(--text); text-decoration:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:0.94rem; }
+    .hero { padding:36px 0 12px; }
+    h1 { margin:0 0 10px; font-size:2rem; line-height:1.25; }
+    h2 { margin:0 0 12px; font-size:1.25rem; }
+    p { color:var(--muted); margin:0 0 14px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; margin:18px 0; }
+    .presets { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+    .preset-btn {
+      padding:8px 14px; border-radius:8px; border:1px solid var(--border);
+      background:#fff; color:var(--text); font-weight:600; font-size:0.9rem; cursor:pointer;
+    }
+    .preset-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .preset-btn.active { background:var(--badge-bg); border-color:var(--accent); color:var(--accent-dark); }
+    .btn {
+      display:inline-block; padding:11px 20px; border-radius:8px; font-weight:600;
+      text-decoration:none; background:var(--accent); color:#fff; border:none; cursor:pointer; font-size:0.95rem;
+    }
+    .btn:hover { background:var(--accent-dark); }
+    .btn-sm { padding:6px 12px; font-size:0.84rem; border-radius:6px; border:1px solid var(--border); background:#fff; color:var(--text); font-weight:600; cursor:pointer; }
+    .btn-sm:hover { border-color:var(--accent); color:var(--accent); }
+    .btn-sim { background:var(--accent); color:#fff; border:none; }
+    .btn-sim:hover:not(:disabled) { background:var(--accent-dark); }
+    .btn-sim:disabled { background:#cbd2d9; color:#fff; cursor:not-allowed; }
+    .btn-rm { color:#9b1c1c; border-color:#f3d0d0; padding:4px 9px; font-size:0.8rem; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; margin:10px 0 14px; }
+    th, td { border:1px solid var(--border); padding:9px 10px; text-align:left; font-size:0.9rem; vertical-align:middle; }
+    th { background:#f9fafb; color:var(--text); font-weight:600; }
+    input[type="text"], input[type="number"], select {
+      width:100%; padding:6px 8px; border:1px solid var(--border); border-radius:6px;
+      font-size:0.9rem; font-family:inherit; color:var(--text); background:#fff;
+    }
+    input[type="number"] { min-width:74px; }
+    .num-col { width:110px; }
+    .unit-col { width:86px; }
+    .act-col { width:56px; text-align:center; }
+    .pill {
+      display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.82rem; font-weight:600;
+      background:var(--badge-bg); border:1px solid var(--badge-border); color:var(--accent-dark);
+    }
+    .pill-warn { background:var(--warn-bg); border-color:var(--warn-border); color:var(--warn-text); }
+    .pill-zero { background:var(--danger-bg); border-color:var(--danger-border); color:var(--danger-text); }
+    .max-num { font-size:1.25rem; font-weight:700; color:var(--text); }
+    .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px; }
+    .cta-box {
+      background:var(--badge-bg); border:1px solid var(--badge-border); border-radius:12px;
+      padding:26px; margin:24px 0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;
+    }
+    .cta-box h2 { margin:0 0 6px; color:var(--text); }
+    .cta-box p { margin:0; color:var(--muted); max-width:600px; }
+    footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 0; text-align:center; font-size:0.88rem; color:var(--muted); margin-top:40px; }
+    footer a { color:var(--muted); margin:0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">LoomBridge</a>
+      <nav class="nav-links">
+        <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+        <a href="shared-blank-inventory-shopify.html">Shared Blanks</a>
+        <a href="multi-pack-bundle-inventory-shopify.html">Multi-Packs</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="https://apps.shopify.com/loombridge" style="color:var(--accent); font-weight:600;">Install App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Free Shopify BOM &amp; Shared-SKU Bottleneck Calculator</h1>
+      <p>
+        Enter your raw materials or shared stock pools, map each Shopify variant recipe, and click
+        <strong>Simulate 1 Sale</strong> to watch sibling variants drop in real time — using exact integer-scaled
+        decimal math (zero floating-point rounding drift).
+      </p>
+      <div class="presets" id="presetsBar">
+        <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">Load preset:</span>
+        <button type="button" class="preset-btn active" data-preset="candle">Candle Studio</button>
+        <button type="button" class="preset-btn" data-preset="perfume">Perfume Decants</button>
+        <button type="button" class="preset-btn" data-preset="coffee">Coffee Roaster</button>
+        <button type="button" class="preset-btn" data-preset="multipack">Multi-Pack / Blanks</button>
+        <button type="button" class="btn-sm" id="resetBtn">Reset Preset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>1. Raw Materials &amp; Shared Pools</h2>
+        <button type="button" class="btn-sm" id="addComponentBtn">+ Add Component</button>
+      </div>
+      <p style="font-size:0.9rem;">Tracks exact decimals up to 4 decimal places in <code>pcs</code>, <code>g</code>, <code>ml</code>, or <code>m</code>.</p>
+      <div class="table-wrap">
+        <table id="componentsTable">
+          <thead>
+            <tr>
+              <th>Component / Material Name</th>
+              <th class="num-col">On Hand</th>
+              <th class="unit-col">Unit</th>
+              <th class="act-col">Remove</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>2. Shopify Variant Recipes (BOM)</h2>
+        <button type="button" class="btn-sm" id="addVariantBtn">+ Add Variant</button>
+      </div>
+      <p style="font-size:0.9rem;">How much of each raw material or shared pool is consumed when <code>1</code> unit of the variant sells.</p>
+      <div class="table-wrap">
+        <table id="recipesTable">
+          <thead id="recipesHead"></thead>
+          <tbody id="recipesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>3. Live Max Sellable &amp; Bottleneck Report</h2>
+        <span id="salesCounter" class="pill">Simulated sales: 0</span>
+      </div>
+      <p style="font-size:0.9rem;">
+        Calculated as <code>min(floor(on_hand / required))</code> across all required components.
+        Click <strong>Simulate 1 Sale</strong> to deduct a variant's recipe and watch every sibling recalculate.
+      </p>
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Shopify Variant</th>
+              <th style="width:130px;">Max Sellable</th>
+              <th>Bottleneck Component(s)</th>
+              <th style="width:165px;">Simulate Order</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h2>Automate this in real time across Shopify Online Store &amp; POS</h2>
+        <p>
+          LoomBridge replaces spreadsheets with exact decimal BOM math, atomic <code>inventorySetQuantities</code> CAS writes,
+          echo suppression, Dry-Run preview, and low-stock bottleneck alerts. <strong>Free forever up to 15 recipes.</strong>
+        </p>
+      </div>
+      <a class="btn" href="https://apps.shopify.com/loombridge">Install LoomBridge Free</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="/">Home</a>
+      <a href="bom-calculator.html">BOM Calculator</a>
+      <a href="raw-materials-bom-shopify.html">Raw Materials BOM</a>
+      <a href="shared-blank-inventory-shopify.html">Shared Blanks</a>
+      <a href="multi-pack-bundle-inventory-shopify.html">Multi-Packs</a>
+      <a href="shopify-pos-bundle-sync.html">POS Bundles</a>
+      <a href="candle-wax-raw-materials-shopify.html">Candle Studios</a>
+      <a href="coffee-roaster-inventory-shopify.html">Coffee Roasters</a>
+      <a href="soap-cosmetics-raw-materials-shopify.html">Soap &amp; Cosmetics</a>
+      <a href="jewelry-raw-materials-bom-shopify.html">Jewelry BOM</a>
+      <a href="perfume-decant-inventory-shopify.html">Perfume Decants</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <p style="margin-top:10px;">© 2026 LoomBridge · Queensland, Australia · <a href="mailto:support@getloombridge.com">support@getloombridge.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var SCALE = 10000; // 4 decimal places exact integer math
+      var PRESETS = {
+        candle: {
+          components: [
+            { id: "wax", name: "Soy Wax", qty: 5000, unit: "g" },
+            { id: "oil", name: "Fragrance Oil", qty: 500, unit: "ml" },
+            { id: "jar250", name: "250g Amber Jar", qty: 12, unit: "pcs" },
+            { id: "jar500", name: "500g Large Jar", qty: 8, unit: "pcs" },
+            { id: "wick", name: "Cotton Wick", qty: 24, unit: "pcs" }
+          ],
+          variants: [
+            { id: "c250", name: "Cedar Candle — 250g", req: { wax: 250, oil: 25, jar250: 1, jar500: 0, wick: 1 } },
+            { id: "c500", name: "Cedar Candle — 500g", req: { wax: 500, oil: 50, jar250: 0, jar500: 1, wick: 2 } },
+            { id: "gift", name: "Duo Gift Set (250g + 500g)", req: { wax: 750, oil: 75, jar250: 1, jar500: 1, wick: 3 } }
+          ]
+        },
+        perfume: {
+          components: [
+            { id: "juice", name: "100ml Master Bottle", qty: 100, unit: "ml" },
+            { id: "v2", name: "2ml Atomizer Vial", qty: 40, unit: "pcs" },
+            { id: "v5", name: "5ml Atomizer Vial", qty: 18, unit: "pcs" },
+            { id: "v10", name: "10ml Travel Spray", qty: 8, unit: "pcs" }
+          ],
+          variants: [
+            { id: "d2", name: "2ml Sample Decant", req: { juice: 2, v2: 1, v5: 0, v10: 0 } },
+            { id: "d5", name: "5ml Pocket Decant", req: { juice: 5, v2: 0, v5: 1, v10: 0 } },
+            { id: "d10", name: "10ml Travel Decant", req: { juice: 10, v2: 0, v5: 0, v10: 1 } },
+            { id: "flight", name: "Discovery Trio (2+5+10ml)", req: { juice: 17, v2: 1, v5: 1, v10: 1 } }
+          ]
+        },
+        coffee: {
+          components: [
+            { id: "beans", name: "Ethiopia Guji Roasted Lot", qty: 6000, unit: "g" },
+            { id: "bag250", name: "250g Valve Bag", qty: 18, unit: "pcs" },
+            { id: "bag500", name: "500g Valve Bag", qty: 10, unit: "pcs" },
+            { id: "bag1000", name: "1kg Cafe Bag", qty: 4, unit: "pcs" }
+          ],
+          variants: [
+            { id: "wb250", name: "250g Whole Bean", req: { beans: 250, bag250: 1, bag500: 0, bag1000: 0 } },
+            { id: "es250", name: "250g Espresso Grind", req: { beans: 250, bag250: 1, bag500: 0, bag1000: 0 } },
+            { id: "wb500", name: "500g Whole Bean", req: { beans: 500, bag250: 0, bag500: 1, bag1000: 0 } },
+            { id: "cafe1k", name: "1kg Cafe Bag", req: { beans: 1000, bag250: 0, bag500: 0, bag1000: 1 } }
+          ]
+        },
+        multipack: {
+          components: [
+            { id: "unit", name: "Shared Blank / Single Unit Pool", qty: 24, unit: "pcs" }
+          ],
+          variants: [
+            { id: "p1", name: "Single (1-Pack)", req: { unit: 1 } },
+            { id: "p2", name: "2-Pack", req: { unit: 2 } },
+            { id: "p6", name: "6-Pack", req: { unit: 6 } },
+            { id: "p12", name: "Case of 12", req: { unit: 12 } }
+          ]
+        }
+      };
+
+      var activePreset = "candle";
+      var state = { components: [], variants: [], sales: 0 };
+      var nextId = 1;
+
+      function toScaled(val) {
+        var n = parseFloat(val);
+        if (!isFinite(n) || n < 0) return 0;
+        return Math.round(n * SCALE);
+      }
+
+      function fromScaled(scaled) {
+        var num = scaled / SCALE;
+        return Number(num.toFixed(4));
+      }
+
+      function formatQty(val, unit) {
+        var s = String(Number(Number(val).toFixed(4)));
+        return s + (unit ? " " + unit : "");
+      }
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadPreset(key) {
+        activePreset = key;
+        var p = PRESETS[key];
+        state = {
+          components: deepClone(p.components),
+          variants: deepClone(p.variants),
+          sales: 0
+        };
+        document.querySelectorAll(".preset-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-preset") === key);
+        });
+        renderAll();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function computeVariant(variant) {
+        var activeReqs = [];
+        state.components.forEach(function (c) {
+          var reqScaled = toScaled(variant.req[c.id] || 0);
+          if (reqScaled > 0) {
+            var haveScaled = toScaled(c.qty);
+            var possible = Math.floor(haveScaled / reqScaled);
+            activeReqs.push({ comp: c, reqScaled: reqScaled, possible: possible });
+          }
+        });
+        if (activeReqs.length === 0) {
+          return { max: null, bottlenecks: [] };
+        }
+        var minVal = activeReqs[0].possible;
+        for (var i = 1; i < activeReqs.length; i++) {
+          if (activeReqs[i].possible < minVal) minVal = activeReqs[i].possible;
+        }
+        var bottlenecks = activeReqs.filter(function (r) { return r.possible === minVal; }).map(function (r) {
+          return r.comp.name + " (" + formatQty(r.comp.qty, r.comp.unit) + " left)";
+        });
+        return { max: minVal, bottlenecks: bottlenecks };
+      }
+
+      function renderComponents() {
+        var tbody = document.querySelector("#componentsTable tbody");
+        tbody.innerHTML = "";
+        state.components.forEach(function (c, idx) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td><input type="text" value="' + escapeHtml(c.name) + '" data-cidx="' + idx + '" data-field="name" aria-label="Component name" /></td>' +
+            '<td><input type="number" step="any" min="0" value="' + escapeHtml(c.qty) + '" data-cidx="' + idx + '" data-field="qty" aria-label="On hand quantity" /></td>' +
+            '<td><select data-cidx="' + idx + '" data-field="unit" aria-label="Unit">' +
+              ["pcs", "g", "ml", "m"].map(function (u) {
+                return '<option value="' + u + '"' + (c.unit === u ? " selected" : "") + ">" + u + "</option>";
+              }).join("") +
+            "</select></td>" +
+            '<td class="act-col"><button type="button" class="btn-sm btn-rm" data-rm-comp="' + idx + '" title="Remove component">×</button></td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderRecipes() {
+        var thead = document.getElementById("recipesHead");
+        var tbody = document.getElementById("recipesBody");
+        thead.innerHTML = "<tr><th>Shopify Variant</th>" +
+          state.components.map(function (c) {
+            return "<th>" + escapeHtml(c.name) + " <span style=\"color:var(--muted);font-weight:400;\">(" + escapeHtml(c.unit) + ")</span></th>";
+          }).join("") +
+          '<th class="act-col">Remove</th></tr>';
+
+        tbody.innerHTML = "";
+        state.variants.forEach(function (v, vidx) {
+          var tr = document.createElement("tr");
+          var cells = '<td><input type="text" value="' + escapeHtml(v.name) + '" data-vidx="' + vidx + '" data-vfield="name" aria-label="Variant name" /></td>';
+          state.components.forEach(function (c) {
+            var q = v.req[c.id] || 0;
+            cells += '<td><input type="number" step="any" min="0" value="' + escapeHtml(q) + '" data-vidx="' + vidx + '" data-cid="' + escapeHtml(c.id) + '" aria-label="Required quantity" /></td>';
+          });
+          cells += '<td class="act-col"><button type="button" class="btn-sm btn-rm" data-rm-var="' + vidx + '" title="Remove variant">×</button></td>';
+          tr.innerHTML = cells;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderResults() {
+        document.getElementById("salesCounter").textContent = "Simulated sales: " + state.sales;
+        var tbody = document.querySelector("#resultsTable tbody");
+        tbody.innerHTML = "";
+        state.variants.forEach(function (v, vidx) {
+          var res = computeVariant(v);
+          var maxHtml, bnHtml, canSell = false;
+          if (res.max === null) {
+            maxHtml = '<span style="color:var(--muted);">No recipe</span>';
+            bnHtml = '<span style="color:var(--muted);">Enter required qty above</span>';
+          } else {
+            canSell = res.max > 0;
+            var cls = res.max === 0 ? "pill pill-zero" : (res.max <= 3 ? "pill pill-warn" : "pill");
+            maxHtml = '<span class="max-num">' + res.max + '</span> <span class="' + cls + '">' + (res.max === 0 ? "Sold out" : "Available") + "</span>";
+            bnHtml = escapeHtml(res.bottlenecks.join(", "));
+          }
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td><strong>" + escapeHtml(v.name) + "</strong></td>" +
+            "<td>" + maxHtml + "</td>" +
+            "<td>" + bnHtml + "</td>" +
+            '<td><button type="button" class="btn-sm btn-sim" data-sim="' + vidx + '"' + (canSell ? "" : " disabled") + ">Simulate 1 Sale</button></td>";
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderAll() {
+        renderComponents();
+        renderRecipes();
+        renderResults();
+      }
+
+      // Event delegation
+      document.getElementById("presetsBar").addEventListener("click", function (e) {
+        var btn = e.target.closest(".preset-btn");
+        if (btn) loadPreset(btn.getAttribute("data-preset"));
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        loadPreset(activePreset);
+      });
+
+      document.getElementById("addComponentBtn").addEventListener("click", function () {
+        var id = "c" + (nextId++);
+        state.components.push({ id: id, name: "New Component", qty: 10, unit: "pcs" });
+        state.variants.forEach(function (v) { v.req[id] = 0; });
+        renderAll();
+      });
+
+      document.getElementById("addVariantBtn").addEventListener("click", function () {
+        var req = {};
+        state.components.forEach(function (c) { req[c.id] = 0; });
+        state.variants.push({ id: "v" + (nextId++), name: "New Variant", req: req });
+        renderAll();
+      });
+
+      document.getElementById("componentsTable").addEventListener("input", function (e) {
+        var idx = e.target.getAttribute("data-cidx");
+        var field = e.target.getAttribute("data-field");
+        if (idx === null || !field) return;
+        var c = state.components[Number(idx)];
+        if (!c) return;
+        c[field] = field === "qty" ? Math.max(0, Number(e.target.value) || 0) : e.target.value;
+        if (field === "name" || field === "unit") renderRecipes();
+        renderResults();
+      });
+
+      document.getElementById("componentsTable").addEventListener("change", function (e) {
+        if (e.target.getAttribute("data-field") === "unit") {
+          var idx = Number(e.target.getAttribute("data-cidx"));
+          state.components[idx].unit = e.target.value;
+          renderRecipes();
+          renderResults();
+        }
+      });
+
+      document.getElementById("componentsTable").addEventListener("click", function (e) {
+        var rm = e.target.getAttribute("data-rm-comp");
+        if (rm === null) return;
+        var idx = Number(rm);
+        var cid = state.components[idx].id;
+        state.components.splice(idx, 1);
+        state.variants.forEach(function (v) { delete v.req[cid]; });
+        renderAll();
+      });
+
+      document.getElementById("recipesTable").addEventListener("input", function (e) {
+        var vidx = e.target.getAttribute("data-vidx");
+        if (vidx === null) return;
+        var v = state.variants[Number(vidx)];
+        if (!v) return;
+        if (e.target.getAttribute("data-vfield") === "name") {
+          v.name = e.target.value;
+        } else {
+          var cid = e.target.getAttribute("data-cid");
+          if (cid) v.req[cid] = Math.max(0, Number(e.target.value) || 0);
+        }
+        renderResults();
+      });
+
+      document.getElementById("recipesTable").addEventListener("click", function (e) {
+        var rm = e.target.getAttribute("data-rm-var");
+        if (rm === null) return;
+        state.variants.splice(Number(rm), 1);
+        renderAll();
+      });
+
+      document.getElementById("resultsTable").addEventListener("click", function (e) {
+        var sim = e.target.getAttribute("data-sim");
+        if (sim === null) return;
+        var v = state.variants[Number(sim)];
+        if (!v) return;
+        var res = computeVariant(v);
+        if (!res.max || res.max <= 0) return;
+        state.components.forEach(function (c) {
+          var reqScaled = toScaled(v.req[c.id] || 0);
+          if (reqScaled > 0) {
+            var nextScaled = Math.max(0, toScaled(c.qty) - reqScaled);
+            c.qty = fromScaled(nextScaled);
+          }
+        });
+        state.sales += 1;
+        renderComponents();
+        renderResults();
+      });
+
+      loadPreset("candle");
+    })();
+  </script>
+</body>
+</html>
